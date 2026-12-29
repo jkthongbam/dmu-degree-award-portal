@@ -533,8 +533,14 @@ function renderLists(
     );
   }
 
-  const filteredEligible = eligible.filter(matchesFilters);
-  const filteredIneligible = ineligible.filter(matchesFilters);
+  const filteredEligible = eligible.filter(matchesFilters).sort((a, b) =>
+  a["Name"].localeCompare(b["Name"])
+);
+
+const filteredIneligible = ineligible.filter(matchesFilters).sort((a, b) =>
+  a["Name"].localeCompare(b["Name"])
+);
+
 window.currentEligible = filteredEligible;
 window.currentIneligible = filteredIneligible;
   const programmeOptions = getOptions("Programme", "All Programmes");
