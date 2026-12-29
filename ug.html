@@ -151,6 +151,40 @@ footer {
     padding: 15px;
   }
 }
+  .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 15px 0 30px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: #fff;
+}
+
+th, td {
+  border: 1px solid #d5dbe3;
+  padding: 9px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #17365d;
+  color: white;
+  text-align: center;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background: #f3f6fa;
+}
+
+tbody tr:hover {
+  background: #eaf1f8;
+}
 </style>
 </head>
 
@@ -221,7 +255,8 @@ async function loadUGCandidates() {
             <th>Gender</th>
             <th>Year of Passing</th>
             <th>Semester</th>
-            <th>Programme</th>
+           <th>Programme</th>
+<th>Reason for Ineligibility</th>
           </tr>
         </thead>
         <tbody>`;
@@ -236,6 +271,7 @@ async function loadUGCandidates() {
           <td>${row["Year of Passing"] || ""}</td>
           <td>${row["Semester"] || ""}</td>
           <td>${row["Programme"] || ""}</td>
+<td>${row["Reasons for Ineligibility"] || ""}</td>
         </tr>`;
     });
 
@@ -243,13 +279,45 @@ async function loadUGCandidates() {
     return html;
   }
 
-  document.getElementById("candidateSections").innerHTML = `
-    <h2>Eligible Candidates (${eligible.length})</h2>
-    ${createTable(eligible)}
+  function renderLists(searchText = "") {
+  const term = searchText.toLowerCase();
 
-    <h2>Ineligible Candidates (${ineligible.length})</h2>
-    ${createTable(ineligible)}
+  const filteredEligible = eligible.filter(row =>
+    (row["Form No."] || "").toLowerCase().includes(term) ||
+    (row["Name"] || "").toLowerCase().includes(term)
+  );
+
+  const filteredIneligible = ineligible.filter(row =>
+    (row["Form No."] || "").toLowerCase().includes(term) ||
+    (row["Name"] || "").toLowerCase().includes(term)
+  );
+
+  document.getElementById("candidateSections").innerHTML = `
+    <input
+      type="text"
+      id="candidateSearch"
+      placeholder="Search by Form No. or Name"
+      style="width:100%; padding:10px; margin:15px 0;"
+      value="${searchText}"
+    >
+
+    <h2>Eligible Candidates (${filteredEligible.length})</h2>
+    ${createTable(filteredEligible)}
+
+    <h2>Ineligible Candidates (${filteredIneligible.length})</h2>
+    ${createTable(filteredIneligible)}
   `;
+
+  document.getElementById("candidateSearch").addEventListener("input", function() {
+    const position = this.selectionStart;
+    renderLists(this.value);
+    const searchBox = document.getElementById("candidateSearch");
+    searchBox.focus();
+    searchBox.setSelectionRange(position, position);
+  });
+}
+
+renderLists();
 }
 
 loadUGCandidates();
