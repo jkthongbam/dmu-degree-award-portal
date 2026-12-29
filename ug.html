@@ -339,6 +339,7 @@ function downloadCSV(rows, showReason, filename) {
 
   URL.revokeObjectURL(url);
 }
+  window.downloadCSV = downloadCSV;
 function renderLists(
   searchText = "",
   selectedProgramme = "All Programmes",
