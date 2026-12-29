@@ -279,42 +279,82 @@ ${showReason ? `<td>${row["Reasons for Ineligibility"] || ""}</td>` : ""}
     return html;
   }
 
-  function renderLists(searchText = "") {
+function renderLists(
+  searchText = "",
+  selectedProgramme = "All Programmes",
+  selectedYear = "All Years",
+  selectedSemester = "All Semesters"
+) {
   const term = searchText.toLowerCase();
 
-  const filteredEligible = eligible.filter(row =>
-    (row["Form No."] || "").toLowerCase().includes(term) ||
-    (row["Name"] || "").toLowerCase().includes(term)
-  );
+  function getOptions(field, defaultLabel) {
+    const values = [...new Set(
+      candidates.map(row => row[field]?.trim()).filter(Boolean)
+    )].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
-  const filteredIneligible = ineligible.filter(row =>
-    (row["Form No."] || "").toLowerCase().includes(term) ||
-    (row["Name"] || "").toLowerCase().includes(term)
-  );
+    return `
+      <option value="${defaultLabel}">${defaultLabel}</option>
+      ${values.map(value =>
+        `<option value="${value}" ${value === selectedProgramme ||
+          value === selectedYear || value === selectedSemester ? "selected" : ""}>${value}</option>`
+      ).join("")}
+    `;
+  }
+
+  function matchesFilters(row) {
+    return (
+      (selectedProgramme === "All Programmes" ||
+        row["Programme"]?.trim() === selectedProgramme) &&
+      (selectedYear === "All Years" ||
+        row["Year of Passing"]?.trim() === selectedYear) &&
+      (selectedSemester === "All Semesters" ||
+        row["Semester"]?.trim() === selectedSemester) &&
+      (
+        (row["Form No."] || "").toLowerCase().includes(term) ||
+        (row["Name"] || "").toLowerCase().includes(term)
+      )
+    );
+  }
+
+  const filteredEligible = eligible.filter(matchesFilters);
+  const filteredIneligible = ineligible.filter(matchesFilters);
+
+  const programmeOptions = getOptions("Programme", "All Programmes");
+  const yearOptions = getOptions("Year of Passing", "All Years");
+  const semesterOptions = getOptions("Semester", "All Semesters");
 
   document.getElementById("candidateSections").innerHTML = `
-    <input
-      type="text"
-      id="candidateSearch"
+    <input type="text" id="candidateSearch"
       placeholder="Search by Form No. or Name"
       style="width:100%; padding:10px; margin:15px 0;"
-      value="${searchText}"
-    >
+      value="${searchText}">
+
+    <div class="filters">
+      <select id="programmeFilter">${programmeOptions}</select>
+      <select id="yearFilter">${yearOptions}</select>
+      <select id="semesterFilter">${semesterOptions}</select>
+    </div>
 
     <h2>Eligible Candidates (${filteredEligible.length})</h2>
     ${createTable(filteredEligible, false)}
 
     <h2>Ineligible Candidates (${filteredIneligible.length})</h2>
-  ${createTable(filteredIneligible, true)}
+    ${createTable(filteredIneligible, true)}
   `;
 
-  document.getElementById("candidateSearch").addEventListener("input", function() {
-    const position = this.selectionStart;
-    renderLists(this.value);
-    const searchBox = document.getElementById("candidateSearch");
-    searchBox.focus();
-    searchBox.setSelectionRange(position, position);
-  });
+  function updateLists() {
+    renderLists(
+      document.getElementById("candidateSearch").value,
+      document.getElementById("programmeFilter").value,
+      document.getElementById("yearFilter").value,
+      document.getElementById("semesterFilter").value
+    );
+  }
+
+  document.getElementById("candidateSearch").addEventListener("input", updateLists);
+  document.getElementById("programmeFilter").addEventListener("change", updateLists);
+  document.getElementById("yearFilter").addEventListener("change", updateLists);
+  document.getElementById("semesterFilter").addEventListener("change", updateLists);
 }
 
 renderLists();
