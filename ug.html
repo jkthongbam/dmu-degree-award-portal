@@ -241,7 +241,7 @@ async function loadUGCandidates() {
     row["Eligibility Status"]?.trim().toLowerCase() === "ineligible"
   );
 
-  function createTable(rows) {
+ function createTable(rows, showReason = false) {
     if (rows.length === 0) return "<p>No candidates found.</p>";
 
     let html = `
@@ -256,7 +256,7 @@ async function loadUGCandidates() {
             <th>Year of Passing</th>
             <th>Semester</th>
            <th>Programme</th>
-<th>Reason for Ineligibility</th>
+${showReason ? "<th>Reason for Ineligibility</th>" : ""}
           </tr>
         </thead>
         <tbody>`;
@@ -270,8 +270,8 @@ async function loadUGCandidates() {
           <td>${row["Gender"] || ""}</td>
           <td>${row["Year of Passing"] || ""}</td>
           <td>${row["Semester"] || ""}</td>
-          <td>${row["Programme"] || ""}</td>
-<td>${row["Reasons for Ineligibility"] || ""}</td>
+         <td>${row["Programme"] || ""}</td>
+${showReason ? `<td>${row["Reasons for Ineligibility"] || ""}</td>` : ""}
         </tr>`;
     });
 
@@ -302,10 +302,10 @@ async function loadUGCandidates() {
     >
 
     <h2>Eligible Candidates (${filteredEligible.length})</h2>
-    ${createTable(filteredEligible)}
+    ${createTable(filteredEligible, false)}
 
     <h2>Ineligible Candidates (${filteredIneligible.length})</h2>
-    ${createTable(filteredIneligible)}
+  ${createTable(filteredIneligible, true)}
   `;
 
   document.getElementById("candidateSearch").addEventListener("input", function() {
