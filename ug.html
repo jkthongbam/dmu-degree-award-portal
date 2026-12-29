@@ -425,9 +425,9 @@ async function downloadWord(rows, showReason, filename) {
       properties: {
         page: {
           size: {
-            width: 16838,
-            height: 11906,
-            orientation: "landscape"
+            width: 11906,
+height: 16838,
+orientation: "landscape"
           },
           margin: {
             top: 720,
@@ -443,10 +443,11 @@ async function downloadWord(rows, showReason, filename) {
             new Paragraph({
               alignment: AlignmentType.CENTER,
               children: [
-                new TextRun("Page "),
-                PageNumber.CURRENT,
-                new TextRun(" of "),
-                PageNumber.TOTAL
+  new TextRun("Page "),
+  new TextRun({ children: [PageNumber.CURRENT] }),
+  new TextRun(" of "),
+  new TextRun({ children: [PageNumber.TOTAL_PAGES] })
+]
               ]
             })
           ]
