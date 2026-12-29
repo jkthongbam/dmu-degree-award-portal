@@ -437,22 +437,21 @@ orientation: "landscape"
           }
         }
       },
-      footers: {
-        default: new Footer({
-          children: [
-            new Paragraph({
-              alignment: AlignmentType.CENTER,
-              children: [
-  new TextRun("Page "),
-  new TextRun({ children: [PageNumber.CURRENT] }),
-  new TextRun(" of "),
-  new TextRun({ children: [PageNumber.TOTAL_PAGES] })
-]
-              ]
-            })
-          ]
-        })
-      },
+     footers: {
+  default: new Footer({
+    children: [
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        children: [
+          new TextRun("Page "),
+          new TextRun({ children: [PageNumber.CURRENT] }),
+          new TextRun(" of "),
+          new TextRun({ children: [PageNumber.TOTAL_PAGES] })
+        ]
+      })
+    ]
+  })
+},
       children: [
         new Paragraph({
           alignment: AlignmentType.CENTER,
