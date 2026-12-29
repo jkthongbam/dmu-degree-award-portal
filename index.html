@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DMU | Degree and Award</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #253247;
+  line-height: 1.6;
+}
+
+header {
+  background: #102b50;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+  border-bottom: 5px solid #c7a34b;
+}
+
+header h1 {
+  font-size: 30px;
+  margin-bottom: 5px;
+}
+
+header h2 {
+  font-size: 20px;
+  font-weight: normal;
+  color: #e4c878;
+}
+
+header p {
+  margin-top: 12px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+nav {
+  background: #193d65;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 12px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 15px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  background: #c7a34b;
+  color: #102b50;
+  border-radius: 4px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.welcome {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.welcome h2 {
+  color: #102b50;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  color: #102b50;
+  margin-bottom: 18px;
+  font-size: 23px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  border-top: 4px solid #c7a34b;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card h3 {
+  color: #102b50;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #657184;
+  margin-bottom: 15px;
+}
+
+.card a {
+  color: #1d5488;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
+.rectification {
+  margin-top: 35px;
+  background: #fff;
+  border-left: 5px solid #b98231;
+  padding: 25px;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.rectification h2 {
+  color: #102b50;
+  margin-bottom: 8px;
+}
+
+.rectification a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #1d5488;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+footer {
+  background: #102b50;
+  color: #d8e0eb;
+  text-align: center;
+  padding: 22px;
+  margin-top: 50px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 23px;
+  }
+
+  header h2 {
+    font-size: 17px;
+  }
+
+  nav a {
+    padding: 8px 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>DHANAMANJURI UNIVERSITY</h1>
+  <h2>Degree and Award</h2>
+  <p>SECOND CONVOCATION · 2026</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="phd.html">Ph.D.</a>
+  <a href="ug.html">UG</a>
+  <a href="pg.html">PG</a>
+  <a href="bvoc.html">B.Voc.</a>
+  <a href="mvoc.html">M.Voc.</a>
+  <a href="committees.html">Committees</a>
+  <a href="rectification.html">Rectification</a>
+</nav>
+
+<main class="container">
+
+  <section class="welcome">
+    <h2>Welcome</h2>
+    <p>
+      This portal provides access to candidate lists and related
+      information for the Second Convocation of Dhanamanjuri
+      University, 2026. It is intended to facilitate the work
+      of the Degree and Award Sub-committee.
+    </p>
+  </section>
+
+  <h2 class="section-title">Candidate Lists</h2>
+
+  <section class="cards">
+
+    <div class="card">
+      <h3>Ph.D.</h3>
+      <p>Doctoral degree candidates.</p>
+      <a href="phd.html">Explore Ph.D. →</a>
+    </div>
+
+    <div class="card">
+      <h3>Undergraduate</h3>
+      <p>Undergraduate degree candidates.</p>
+      <a href="ug.html">Explore UG →</a>
+    </div>
+
+    <div class="card">
+      <h3>Postgraduate</h3>
+      <p>Postgraduate degree candidates.</p>
+      <a href="pg.html">Explore PG →</a>
+    </div>
+
+    <div class="card">
+      <h3>B.Voc.</h3>
+      <p>Bachelor of Vocation candidates.</p>
+      <a href="bvoc.html">Explore B.Voc. →</a>
+    </div>
+
+    <div class="card">
+      <h3>M.Voc.</h3>
+      <p>Master of Vocation candidates.</p>
+      <a href="mvoc.html">Explore M.Voc. →</a>
+    </div>
+
+  </section>
+
+  <section class="rectification">
+    <h2>Candidate Lists Requiring Rectification</h2>
+    <p>
+      Access the lists of candidates whose particulars or
+      documents require rectification.
+    </p>
+    <a href="rectification.html">View Rectification Lists →</a>
+  </section>
+
+</main>
+
+<footer>
+  <p>Dhanamanjuri University</p>
+  <p>Degree and Award Sub-committee · Second Convocation 2026</p>
+</footer>
+
+</body>
+</html>
