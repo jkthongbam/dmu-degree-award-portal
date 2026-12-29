@@ -378,7 +378,8 @@ function renderLists(
 
   const filteredEligible = eligible.filter(matchesFilters);
   const filteredIneligible = ineligible.filter(matchesFilters);
-
+window.currentEligible = filteredEligible;
+window.currentIneligible = filteredIneligible;
   const programmeOptions = getOptions("Programme", "All Programmes");
   const yearOptions = getOptions("Year of Passing", "All Years");
   const semesterOptions = getOptions("Semester", "All Semesters");
@@ -396,13 +397,13 @@ function renderLists(
     </div>
 
     <h2>Eligible Candidates (${filteredEligible.length})</h2>
-<button onclick="downloadCSV(filteredEligible, false, 'UG-Eligible.csv')">
+<button onclick="downloadCSV(window.currentEligible, false, 'UG-Eligible.csv')">
   Download Eligible CSV
 </button>
 ${createTable(filteredEligible, false)}
 
 <h2>Ineligible Candidates (${filteredIneligible.length})</h2>
-<button onclick="downloadCSV(filteredIneligible, true, 'UG-Ineligible.csv')">
+<button onclick="downloadCSV(window.currentIneligible, true, 'UG-Ineligible.csv')">
   Download Ineligible CSV
 </button>
 ${createTable(filteredIneligible, true)}
