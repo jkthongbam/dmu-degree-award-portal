@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PG Candidate Lists | DMU</title>
+<title>M.Voc Candidate Lists | DMU</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
@@ -209,7 +209,7 @@ tbody tr:hover {
 <header>
   <h1>DHANAMANJURI UNIVERSITY</h1>
   <p>SECOND CONVOCATION · 2026</p>
-  <h2 style="color:white;">Postgraduate Candidate Lists</h2>
+ <h2 style="color:white;">M.Voc Candidate Lists</h2>
 </header>
 
 <nav>
@@ -227,11 +227,11 @@ tbody tr:hover {
 <main class="container">
 
 <section class="list-section">
-  <h2>PG Candidate Lists</h2>
+  <h2>M.Voc Candidate Lists</h2>
   <p>
-    Search, filter and download postgraduate candidate lists
-for the Second Convocation of Dhanamanjuri University.
-  </p>
+  Search, filter and download M.Voc candidate lists
+  for the Second Convocation of Dhanamanjuri University.
+</p>
 </section>
 
 <div id="candidateSections"></div>
@@ -242,8 +242,8 @@ for the Second Convocation of Dhanamanjuri University.
   Dhanamanjuri University · Degree and Award Sub-committee
 </footer>
 <script>
-async function loadPGCandidates() {
-  const response = await fetch("pg.csv");
+async function loadMVocCandidates() {
+  const response = await fetch("mvoc.csv");
   const csvText = await response.text();
 
   const result = Papa.parse(csvText, {
@@ -275,7 +275,7 @@ async function loadPGCandidates() {
             <th>Gender</th>
             <th>Year of Passing</th>
            
-           <th>Programme</th>
+           <th>Programmes</th>
 ${showReason ? "<th>Reason for Ineligibility</th>" : ""}
           </tr>
         </thead>
@@ -290,7 +290,7 @@ ${showReason ? "<th>Reason for Ineligibility</th>" : ""}
           <td>${row["Gender"] || ""}</td>
           <td>${row["Year of Passing"] || ""}</td>
          
-         <td>${row["Programme"] || ""}</td>
+         <td>${row["Programmes"] || ""}</td>
 ${showReason ? `<td>${row["Reasons for Ineligibility"] || ""}</td>` : ""}
         </tr>`;
     });
@@ -306,7 +306,7 @@ function downloadCSV(rows, showReason, filename) {
     "Gender",
     "Year of Passing",
    
-    "Programme"
+    "Programmes"
   ];
 
   if (showReason) {
@@ -321,7 +321,7 @@ function downloadCSV(rows, showReason, filename) {
       row["Gender"] || "",
       row["Year of Passing"] || "",
      
-      row["Programme"] || ""
+      row["Programmes"] || ""
     ];
 
     if (showReason) {
@@ -355,7 +355,7 @@ async function downloadWord(rows, showReason, filename) {
 
   const headers = [
     "Sl. No.", "Form No.", "Name", "Gender",
-    "Year of Passing", "Programme"
+    "Year of Passing", "Programmes"
   ];
 
   if (showReason) {
@@ -410,7 +410,7 @@ async function downloadWord(rows, showReason, filename) {
       row["Gender"],
       row["Year of Passing"],
      
-      row["Programme"]
+      row["Programmes"]
     ];
 
     if (showReason) {
@@ -471,8 +471,8 @@ async function downloadWord(rows, showReason, filename) {
           children: [
             new TextRun({
               text: showReason
-                ? "INELIGIBLE CANDIDATES – PG"
-                : "ELIGIBLE CANDIDATES – PG",
+                ? "INELIGIBLE CANDIDATES – M.Voc"
+                : "ELIGIBLE CANDIDATES – M.Voc",
               bold: true,
               size: 24
             })
@@ -525,7 +525,7 @@ function renderLists(
   function matchesFilters(row) {
     return (
       (selectedProgramme === "All Programmes" ||
-        row["Programme"]?.trim() === selectedProgramme) &&
+        row["Programmes"]?.trim() === selectedProgramme) &&
       (selectedYear === "All Years" ||
         row["Year of Passing"]?.trim() === selectedYear) &&
       
@@ -546,7 +546,7 @@ const filteredIneligible = ineligible.filter(matchesFilters).sort((a, b) =>
 
 window.currentEligible = filteredEligible;
 window.currentIneligible = filteredIneligible;
-  const programmeOptions = getOptions("Programme", "All Programmes");
+  const programmeOptions = getOptions("Programmes", "All Programmes");
   const yearOptions = getOptions("Year of Passing", "All Years");
  
 
@@ -563,19 +563,19 @@ window.currentIneligible = filteredIneligible;
     </div>
 
     <h2>Eligible Candidates (${filteredEligible.length})</h2>
-<button onclick="downloadCSV(window.currentEligible, false, 'PG-Eligible.csv')">
+<button onclick="downloadCSV(window.currentEligible, false, 'MVoc-Eligible.csv')">
   Download Eligible CSV
 </button>
-<button onclick="window.downloadWord(window.currentEligible, false, 'PG-Eligible.docx')">
+<button onclick="window.downloadWord(window.currentEligible, false, 'MVoc-Eligible.docx')">
   Download Eligible Word
 </button>
 ${createTable(filteredEligible, false)}
 
 <h2>Ineligible Candidates (${filteredIneligible.length})</h2>
-<button onclick="downloadCSV(window.currentIneligible, true, 'PG-Ineligible.csv')">
+<button onclick="downloadCSV(window.currentIneligible, true, 'MVoc-Ineligible.csv')">
   Download Ineligible CSV
 </button>
-<button onclick="window.downloadWord(window.currentIneligible, true, 'PG-Ineligible.docx')">
+<button onclick="window.downloadWord(window.currentIneligible, true, 'MVoc-Ineligible.docx')">
   Download Ineligible Word
 </button>
 ${createTable(filteredIneligible, true)}
@@ -598,7 +598,7 @@ ${createTable(filteredIneligible, true)}
 renderLists();
 }
 
-loadPGCandidates();
+loadMVocCandidates();
 </script>
 </body>
 </html>
