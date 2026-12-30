@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B.Voc Candidate Lists | DMU</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #253247;
+  line-height: 1.6;
+}
+
+header {
+  background: #102b50;
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+  border-bottom: 5px solid #c7a34b;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+header p {
+  color: #e4c878;
+  margin: 6px 0 0;
+}
+
+nav {
+  background: #193d65;
+  padding: 12px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+}
+
+nav a:hover {
+  color: #e4c878;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.list-section {
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+h2 {
+  color: #102b50;
+}
+
+.toggle-btn, .btn {
+  background: #193d65;
+  color: white;
+  border: none;
+  padding: 11px 17px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 5px 5px 5px 0;
+}
+
+.toggle-btn:hover, .btn:hover {
+  background: #c7a34b;
+  color: #102b50;
+}
+
+.list-content {
+  margin-top: 20px;
+}
+
+.filters, .downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+input, select {
+  padding: 10px;
+  border: 1px solid #ccd3dd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  border: 1px solid #dce1e8;
+  padding: 10px;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  background: #e9eef5;
+  color: #102b50;
+}
+
+.count {
+  font-weight: bold;
+  color: #193d65;
+}
+
+footer {
+  background: #102b50;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+@media(max-width:600px) {
+  header h1 {
+    font-size: 21px;
+  }
+
+  .list-section {
+    padding: 15px;
+  }
+}
+  .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 15px 0 30px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: #fff;
+}
+
+th, td {
+  border: 1px solid #d5dbe3;
+  padding: 9px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #17365d;
+  color: white;
+  text-align: center;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background: #f3f6fa;
+}
+
+tbody tr:hover {
+  background: #eaf1f8;
+}
+  .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0 25px;
+}
+
+.filters select {
+  padding: 9px 12px;
+  border: 1px solid #cbd3df;
+  border-radius: 5px;
+  background: white;
+  font-size: 14px;
+  min-width: 180px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>DHANAMANJURI UNIVERSITY</h1>
+  <p>SECOND CONVOCATION · 2026</p>
+  <h2 style="color:white;">B.Voc Candidate Lists</h2>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="phd.html">Ph.D</a>
+  <a href="ug.html">UG</a>
+  <a href="pg.html">PG</a>
+  <a href="bvoc.html">B.Voc</a>
+  <a href="mvoc.html">M.Voc</a>
+  <a href="committees.html">Committees</a>
+  <a href="rectification.html">Rectification</a>
+</nav>
+
+<main class="container">
+
+<section class="list-section">
+  <h2>B.Voc Candidate Lists</h2>
+  <p>
+  Search, filter and download B.Voc candidate lists
+  for the Second Convocation of Dhanamanjuri University.
+</p>
+</section>
+
+<div id="candidateSections"></div>
+
+</main>
+
+<footer>
+  Dhanamanjuri University · Degree and Award Sub-committee
+</footer>
+<script>
+async function loadBVocCandidates() {
+  const response = await fetch("bvoc.csv");
+  const csvText = await response.text();
+
+  const result = Papa.parse(csvText, {
+    header: true,
+    skipEmptyLines: true
+  });
+
+  const candidates = result.data;
+
+  const eligible = candidates.filter(row =>
+    row["Eligibility Status"]?.trim().toLowerCase() === "eligible"
+  );
+
+  const ineligible = candidates.filter(row =>
+    row["Eligibility Status"]?.trim().toLowerCase() === "ineligible"
+  );
+
+ function createTable(rows, showReason = false) {
+    if (rows.length === 0) return "<p>No candidates found.</p>";
+
+    let html = `
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sl. No.</th>
+            <th>Form No.</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Year of Passing</th>
+           <th>Semester</th>
+           <th>Programme</th>
+${showReason ? "<th>Reason for Ineligibility</th>" : ""}
+          </tr>
+        </thead>
+        <tbody>`;
+
+    rows.forEach((row, index) => {
+      html += `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${row["Form No."] || ""}</td>
+          <td>${row["Name"] || ""}</td>
+          <td>${row["Gender"] || ""}</td>
+          <td>${row["Year of Passing"] || ""}</td>
+         <td>${row["Semester"] || ""}</td>
+         <td>${row["Programme"] || ""}</td>
+${showReason ? `<td>${row["Reasons for Ineligibility"] || ""}</td>` : ""}
+        </tr>`;
+    });
+
+    html += "</tbody></table></div>";
+    return html;
+  }
+function downloadCSV(rows, showReason, filename) {
+  const headers = [
+    "Sl. No.",
+    "Form No.",
+    "Name",
+    "Gender",
+    "Year of Passing",
+   "Semester",
+    "Programme"
+  ];
+
+  if (showReason) {
+    headers.push("Reason for Ineligibility");
+  }
+
+  const data = rows.map((row, index) => {
+    const values = [
+      index + 1,
+      row["Form No."] || "",
+      row["Name"] || "",
+      row["Gender"] || "",
+      row["Year of Passing"] || "",
+     row["Semester"] || "",
+      row["Programme"] || ""
+    ];
+
+    if (showReason) {
+      values.push(row["Reasons for Ineligibility"] || "");
+    }
+
+    return values;
+  });
+
+  const csv = Papa.unparse([headers, ...data]);
+  const blob = new Blob(["\uFEFF" + csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+  window.downloadCSV = downloadCSV;
+  
+async function downloadWord(rows, showReason, filename) {
+  const {
+    Document, Packer, Paragraph, TextRun,
+    Table, TableRow, TableCell, Footer,
+    AlignmentType, WidthType, BorderStyle, PageNumber
+  } = window.docx;
+
+  const headers = [
+    "Sl. No.", "Form No.", "Name", "Gender",
+    "Year of Passing", "Semester", "Programme"
+  ];
+
+  if (showReason) {
+    headers.push("Reason for Ineligibility");
+  }
+
+  const border = {
+    style: BorderStyle.SINGLE,
+    size: 1,
+    color: "808080"
+  };
+
+  const borders = {
+    top: border,
+    bottom: border,
+    left: border,
+    right: border,
+    insideHorizontal: border,
+    insideVertical: border
+  };
+
+  function makeCell(value, isHeader = false) {
+    return new TableCell({
+      children: [
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          children: [
+            new TextRun({
+              text: String(value ?? ""),
+              bold: isHeader,
+              size: 18
+            })
+          ]
+        })
+      ],
+      verticalAlign: "center"
+    });
+  }
+
+  const tableRows = [
+    new TableRow({
+      tableHeader: true,
+      children: headers.map(header => makeCell(header, true))
+    })
+  ];
+
+  rows.forEach((row, index) => {
+    const values = [
+      index + 1,
+      row["Form No."],
+      row["Name"],
+      row["Gender"],
+      row["Year of Passing"],
+     row["Semester"],
+      row["Programme"]
+    ];
+
+    if (showReason) {
+      values.push(row["Reasons for Ineligibility"]);
+    }
+
+    tableRows.push(
+      new TableRow({
+        children: values.map(value => makeCell(value))
+      })
+    );
+  });
+
+  const doc = new Document({
+    sections: [{
+      properties: {
+  page: {
+    size: {
+      width: 16838,
+      height: 11906
+    },
+    margin: {
+      top: 720,
+      bottom: 900,
+      left: 720,
+      right: 720
+    }
+  }
+},
+     footers: {
+  default: new Footer({
+    children: [
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        children: [
+          new TextRun("Page "),
+          new TextRun({ children: [PageNumber.CURRENT] }),
+          new TextRun(" of "),
+          new TextRun({ children: [PageNumber.TOTAL_PAGES] })
+        ]
+      })
+    ]
+  })
+},
+      children: [
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          children: [
+            new TextRun({
+              text: "DHANAMANJURI UNIVERSITY",
+              bold: true,
+              size: 28
+            })
+          ]
+        }),
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          children: [
+            new TextRun({
+              text: showReason
+               ? "INELIGIBLE CANDIDATES – B.Voc"
+: "ELIGIBLE CANDIDATES – B.Voc",
+              bold: true,
+              size: 24
+            })
+          ],
+          spacing: { after: 300 }
+        }),
+        new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          borders,
+          rows: tableRows
+        })
+      ]
+    }]
+  });
+
+  const blob = await Packer.toBlob(doc);
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+window.downloadWord = downloadWord;
+
+function renderLists(
+  searchText = "",
+  selectedProgramme = "All Programmes",
+  selectedYear = "All Years",
+  selectedSemester = "All Semesters"
+) {
+  const term = searchText.toLowerCase();
+
+  function getOptions(field, defaultLabel, selectedValue) {
+    const values = [...new Set(
+      candidates.map(row => row[field]?.trim()).filter(Boolean)
+    )].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+    return `
+      <option value="${defaultLabel}">${defaultLabel}</option>
+      ${values.map(value =>
+        `<option value="${value}" ${value === selectedValue ? "selected" : ""}>${value}</option>`
+      ).join("")}
+    `;
+  }
+
+  function matchesFilters(row) {
+    return (
+      (selectedProgramme === "All Programmes" ||
+        row["Programme"]?.trim() === selectedProgramme) &&
+      (selectedYear === "All Years" ||
+        row["Year of Passing"]?.trim() === selectedYear) &&
+      (selectedSemester === "All Semesters" ||
+        row["Semester"]?.trim() === selectedSemester) &&
+      (
+        (row["Form No."] || "").toLowerCase().includes(term) ||
+        (row["Name"] || "").toLowerCase().includes(term)
+      )
+    );
+  }
+
+  const filteredEligible = eligible.filter(matchesFilters).sort((a, b) =>
+    a["Name"].localeCompare(b["Name"])
+  );
+
+  const filteredIneligible = ineligible.filter(matchesFilters).sort((a, b) =>
+    a["Name"].localeCompare(b["Name"])
+  );
+
+  window.currentEligible = filteredEligible;
+  window.currentIneligible = filteredIneligible;
+
+  const programmeOptions = getOptions("Programme", "All Programmes", selectedProgramme);
+  const yearOptions = getOptions("Year of Passing", "All Years", selectedYear);
+  const semesterOptions = getOptions("Semester", "All Semesters", selectedSemester);
+
+  document.getElementById("candidateSections").innerHTML = `
+    <input type="text" id="candidateSearch"
+      placeholder="Search by Form No. or Name"
+      style="width:100%; padding:10px; margin:15px 0;"
+      value="${searchText}">
+
+    <div class="filters">
+      <select id="programmeFilter">${programmeOptions}</select>
+      <select id="yearFilter">${yearOptions}</select>
+      <select id="semesterFilter">${semesterOptions}</select>
+    </div>
+
+    <h2>Eligible Candidates (${filteredEligible.length})</h2>
+    <button onclick="downloadCSV(window.currentEligible, false, 'BVoc-Eligible.csv')">
+      Download Eligible CSV
+    </button>
+    <button onclick="window.downloadWord(window.currentEligible, false, 'BVoc-Eligible.docx')">
+      Download Eligible Word
+    </button>
+    ${createTable(filteredEligible, false)}
+
+    <h2>Ineligible Candidates (${filteredIneligible.length})</h2>
+    <button onclick="downloadCSV(window.currentIneligible, true, 'BVoc-Ineligible.csv')">
+      Download Ineligible CSV
+    </button>
+    <button onclick="window.downloadWord(window.currentIneligible, true, 'BVoc-Ineligible.docx')">
+      Download Ineligible Word
+    </button>
+    ${createTable(filteredIneligible, true)}
+  `;
+
+  function updateLists() {
+    renderLists(
+      document.getElementById("candidateSearch").value,
+      document.getElementById("programmeFilter").value,
+      document.getElementById("yearFilter").value,
+      document.getElementById("semesterFilter").value
+    );
+  }
+
+  document.getElementById("candidateSearch").addEventListener("input", updateLists);
+  document.getElementById("programmeFilter").addEventListener("change", updateLists);
+  document.getElementById("yearFilter").addEventListener("change", updateLists);
+  document.getElementById("semesterFilter").addEventListener("change", updateLists);
+}
+renderLists();
+}
+
+loadBVocCandidates();
+</script>
+</body>
+</html>
