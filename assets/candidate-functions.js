@@ -36,7 +36,7 @@ function downloadProgrammeZip(rows, filename) {
 
     const csv = Papa.unparse([headers, ...data]);
 
-    const safeName = programme.replace(/[<>:"/\\|?*\x00-\x1F]/g, "_");
+    const safeName = programme.replace(/[<>:"\/\\|?*\x00-\x1F]/g, "_");
 
     zip.file(`${safeName}.csv`, "\uFEFF" + csv);
   });
