@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Committees | DMU</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #253247;
+  line-height: 1.6;
+}
+
+header {
+  background: #102b50;
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+  border-bottom: 5px solid #c7a34b;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+header p {
+  color: #e4c878;
+  margin: 6px 0 0;
+}
+
+nav {
+  background: #193d65;
+  padding: 12px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+}
+
+nav a:hover {
+  color: #e4c878;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.list-section {
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+h2 {
+  color: #102b50;
+}
+
+.toggle-btn, .btn {
+  background: #193d65;
+  color: white;
+  border: none;
+  padding: 11px 17px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 5px 5px 5px 0;
+}
+
+.toggle-btn:hover, .btn:hover {
+  background: #c7a34b;
+  color: #102b50;
+}
+
+.list-content {
+  margin-top: 20px;
+}
+
+.filters, .downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+input, select {
+  padding: 10px;
+  border: 1px solid #ccd3dd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  border: 1px solid #dce1e8;
+  padding: 10px;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  background: #e9eef5;
+  color: #102b50;
+}
+
+.count {
+  font-weight: bold;
+  color: #193d65;
+}
+
+footer {
+  background: #102b50;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+@media(max-width:600px) {
+  header h1 {
+    font-size: 21px;
+  }
+
+  .list-section {
+    padding: 15px;
+  }
+}
+  .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 15px 0 30px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: #fff;
+}
+
+th, td {
+  border: 1px solid #d5dbe3;
+  padding: 9px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #17365d;
+  color: white;
+  text-align: center;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background: #f3f6fa;
+}
+
+tbody tr:hover {
+  background: #eaf1f8;
+}
+  .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0 25px;
+}
+
+.filters select {
+  padding: 9px 12px;
+  border: 1px solid #cbd3df;
+  border-radius: 5px;
+  background: white;
+  font-size: 14px;
+  min-width: 180px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>DHANAMANJURI UNIVERSITY</h1>
+  <p>SECOND CONVOCATION · 2026</p>
+ <h2 style="color:white;">Degree and Award Sub-committee</h2>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="phd.html">Ph.D</a>
+  <a href="ug.html">UG</a>
+  <a href="pg.html">PG</a>
+  <a href="bvoc.html">B.Voc</a>
+  <a href="mvoc.html">M.Voc</a>
+  <a href="toppers.html">Toppers</a>
+  <a href="committees.html">Committees</a>
+  <a href="rectification.html">Rectification</a>
+</nav>
+
+<main class="container">
+
+<section class="list-section">
+ <h2>Degree and Award Sub-committee</h2>
+  <p>
+  Composition and responsibilities of the Degree and Award Sub-committee
+  for the Second Convocation of Dhanamanjuri University.
+</p>
+</section>
+
+
+<section id="degree-award-committee">
+ <h2>Degree and Award Sub-committee</h2>
+
+ <button class="toggle-btn" onclick="toggleDegreeAward(this)">
+  Show Committee Details ▼
+ </button>
+
+ <div id="degree-award-content" style="display:none;">
+
+ <p><strong>Task:</strong> Preparation and management of award distribution.</p>
+
+ <h3>Composition of the Sub-committee</h3>
+ <button class="toggle-btn" onclick="toggleMasterCommittee(this)">
+ Show Master Committee List ▼
+</button>
+
+<div id="master-committee-content" style="display:none;">
+ <div class="table-wrap">
+  <table>
+  <thead>
+   <tr>
+    <th>Sl. No.</th>
+    <th>Name</th>
+    <th>Designation</th>
+    <th>Role in the Committee</th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr><td>1</td><td>Dr. RK. Joteen Singh</td><td>Registrar</td><td>Chairman</td></tr>
+   <tr><td>2</td><td>Th. Jayantakumar Singh</td><td>Controller of Examinations</td><td>Convener</td></tr>
+   <tr><td>3</td><td>Dr. Victoria Kangjam</td><td>Deputy Controller of Examinations</td><td>Member</td></tr>
+   <tr><td>4</td><td>Konsam Lamyanbi Chanu</td><td>Assistant Registrar</td><td>Member</td></tr>
+   <tr><td>5</td><td>Dr. Salima Begum</td><td>Assistant Registrar</td><td>Member</td></tr>
+   <tr><td>6</td><td>Kangjam Devishri</td><td>Assistant Registrar</td><td>Member</td></tr>
+   <tr><td>7</td><td>Karuna Rajkumari</td><td>Assistant Controller of Examinations</td><td>Member</td></tr>
+   <tr><td>8</td><td>Oinam Mangalsana Singh</td><td>Assistant Finance Officer</td><td>Member</td></tr>
+   <tr><td>9</td><td>Dr. RK. Chingkhei</td><td>Assistant Professor, DMU</td><td>Member</td></tr>
+   <tr><td>10</td><td>Shri David Maibam</td><td>SO</td><td>Member</td></tr>
+   <tr><td>11</td><td>Rakesh Khuraijam</td><td>SO</td><td>Member</td></tr>
+   <tr><td>12</td><td>Sonia Thoudam</td><td>SO</td><td>Member</td></tr>
+   <tr><td>13</td><td>Shri M. Gourashyam Singh</td><td>SO</td><td>Member</td></tr>
+   <tr><td>14</td><td>Shri Moirangthem Yaaipha</td><td>SO</td><td>Member</td></tr>
+   <tr><td>15</td><td>Smt. Ch. Laxmibai</td><td>SO</td><td>Member</td></tr>
+   <tr><td>16</td><td>Mutum Robinson</td><td>SO</td><td>Member</td></tr>
+   <tr><td>17</td><td>Th. Prakash</td><td>CO</td><td>Member</td></tr>
+   <tr><td>18</td><td>Warepam Somendro Singh</td><td>CO</td><td>Member</td></tr>
+   <tr><td>19</td><td>Piayainu Thounaojam</td><td>CO</td><td>Member</td></tr>
+   <tr><td>20</td><td>Laishram Tarajit Singh</td><td>CO</td><td>Member</td></tr>
+   <tr><td>21</td><td>S. Thouba Meetei</td><td>CO</td><td>Member</td></tr>
+   <tr><td>22</td><td>Geetchandra Soraisam</td><td>OA</td><td>Member</td></tr>
+   <tr><td>23</td><td>Leishangthem Donenkumar</td><td>OA</td><td>Member</td></tr>
+   <tr><td>24</td><td>Sorokhaibam Krishnajit Singh</td><td>OA</td><td>Member</td></tr>
+   <tr><td>25</td><td>Md Yunush Khan</td><td>OA</td><td>Member</td></tr>
+   <tr><td>26</td><td>Ningombam Umesh</td><td>OA</td><td>Member</td></tr>
+   <tr><td>27</td><td>Josheph Choro</td><td>OA</td><td>Member</td></tr>
+   <tr><td>28</td><td>M. Satish Kumar</td><td>OA</td><td>Member</td></tr>
+   <tr><td>29</td><td>Thoithoi Ningthouja</td><td>OA (engaged)</td><td>Member</td></tr>
+   <tr><td>30</td><td>Thongam Rojit Singh</td><td>MTS</td><td>Member</td></tr>
+   <tr><td>31</td><td>Yumnam Ranjan Singh</td><td>MTS</td><td>Member</td></tr>
+   <tr><td>32</td><td>Soibam Sachin Singh</td><td>MTS</td><td>Member</td></tr>
+   <tr><td>33</td><td>B Sheikh Zarib Ahmed</td><td>MTS</td><td>Member</td></tr>
+   <tr><td>34</td><td>Sinam Hemarjit Singh</td><td>MTS</td><td>Member</td></tr>
+   <tr><td>35</td><td>Siwani Sinam</td><td>MTS</td><td>Member</td></tr>
+   <tr><td>36</td><td>Mutum Romen Singh</td><td>MTS</td><td>Member</td></tr>
+   <tr><td>37</td><td>Chingakham Robin Singh</td><td>MTS</td><td>Member</td></tr>
+  </tbody>
+ </table>
+ </div>
+</div>
+ <div class="subcommittee">
+ <h3>Sub-sub-committee 1</h3>
+ <p><strong>Assigned task:</strong> Downloading and printing of uploaded marksheets.</p>
+
+ <button class="toggle-btn" onclick="toggleSubCommittee('subcommittee-1', this)">
+  Show Members ▼
+ </button>
+
+ <div id="subcommittee-1-content" style="display:none;">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Sl. No.</th>
+      <th>Name</th>
+      <th>Designation</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>1</td><td>Konsam Lamyanbi Chanu</td><td>Assistant Registrar</td></tr>
+     <tr><td>2</td><td>Th. Prakash</td><td>CO</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</div>
+ <div class="subcommittee">
+ <h3>Sub-sub-committee 2</h3>
+ <p><strong>Assigned task:</strong> Verification and preparation of eligibility lists and toppers' lists.</p>
+
+ <button class="toggle-btn" onclick="toggleSubCommittee('subcommittee-2', this)">
+  Show Members ▼
+ </button>
+
+ <div id="subcommittee-2-content" style="display:none;">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Sl. No.</th>
+      <th>Name</th>
+      <th>Designation</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>1</td><td>Karuna Rajkumari</td><td>Assistant Controller of Examinations</td></tr>
+     <tr><td>2</td><td>Warepam Somendro Singh</td><td>CO</td></tr>
+     <tr><td>3</td><td>Geetchandra Soraisam</td><td>OA</td></tr>
+     <tr><td>4</td><td>Thoithoi Ningthouja</td><td>OA (engaged)</td></tr>
+     <tr><td>5</td><td>Thongam Rojit Singh</td><td>MTS</td></tr>
+     <tr><td>6</td><td>Yumnam Ranjan Singh</td><td>MTS</td></tr>
+     <tr><td>7</td><td>Soibam Sachin Singh</td><td>MTS</td></tr>
+     <tr><td>8</td><td>B Sheikh Zarib Ahmed</td><td>MTS</td></tr>
+     <tr><td>9</td><td>Sinam Hemarjit Singh</td><td>MTS</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</div>
+ <div class="subcommittee">
+ <h3>Sub-sub-committee 3</h3>
+ <p><strong>Assigned task:</strong> To provide a list of students in UG 7th Semester for 2025–26 and 2026–27.</p>
+
+ <button class="toggle-btn" onclick="toggleSubCommittee('subcommittee-3', this)">
+  Show Members ▼
+ </button>
+
+ <div id="subcommittee-3-content" style="display:none;">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Sl. No.</th>
+      <th>Name</th>
+      <th>Designation</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>1</td><td>Dr. Salima Begum</td><td>Assistant Registrar</td></tr>
+     <tr><td>2</td><td>Sonia Thoudam</td><td>SO</td></tr>
+     <tr><td>3</td><td>Leishangthem Donenkumar</td><td>OA</td></tr>
+     <tr><td>4</td><td>Sorokhaibam Krishnajit Singh</td><td>OA</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</div>
+ <div class="subcommittee">
+ <h3>Sub-sub-committee 4</h3>
+ <p><strong>Assigned task:</strong> Certificate printing.</p>
+
+ <button class="toggle-btn" onclick="toggleSubCommittee('subcommittee-4', this)">
+  Show Members ▼
+ </button>
+
+ <div id="subcommittee-4-content" style="display:none;">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Sl. No.</th>
+      <th>Name</th>
+      <th>Designation</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>1</td><td>Kangjam Devishri</td><td>Assistant Registrar</td></tr>
+     <tr><td>2</td><td>Piayainu Thounaojam</td><td>CO</td></tr>
+     <tr><td>3</td><td>Laishram Tarajit Singh</td><td>CO</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</div>
+ <div class="subcommittee">
+ <h3>Sub-sub-committee 5</h3>
+ <p><strong>Assigned task:</strong> Certificate sorting, grouping and inserting into jackets.</p>
+
+ <button class="toggle-btn" onclick="toggleSubCommittee('subcommittee-5', this)">
+  Show Members ▼
+ </button>
+
+ <div id="subcommittee-5-content" style="display:none;">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Sl. No.</th>
+      <th>Name</th>
+      <th>Designation</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>1</td><td>Dr. Victoria Kangjam</td><td>Deputy Controller of Examinations</td></tr>
+     <tr><td>2</td><td>Karuna Rajkumari</td><td>Assistant Controller of Examinations</td></tr>
+     <tr><td>3</td><td>Konsam Lamyanbi Chanu</td><td>Assistant Registrar</td></tr>
+     <tr><td>4</td><td>Dr. Salima Begum</td><td>Assistant Registrar</td></tr>
+     <tr><td>5</td><td>Kangjam Devishri</td><td>Assistant Registrar</td></tr>
+     <tr><td>6</td><td>Oinam Mangalsana Singh</td><td>Assistant Finance Officer</td></tr>
+     <tr><td>7</td><td>Dr. RK. Chingkhei</td><td>Assistant Professor, DMU</td></tr>
+     <tr><td>8</td><td>Shri M. Gourashyam Singh</td><td>SO</td></tr>
+     <tr><td>9</td><td>Shri Moirangthem Yaaipha</td><td>SO</td></tr>
+     <tr><td>10</td><td>Smt. Ch. Laxmibai</td><td>SO</td></tr>
+     <tr><td>11</td><td>Shri David Maibam</td><td>SO</td></tr>
+     <tr><td>12</td><td>Rakesh Khuraijam</td><td>SO</td></tr>
+     <tr><td>13</td><td>Sonia Thoudam</td><td>SO</td></tr>
+     <tr><td>14</td><td>Mutum Robinson</td><td>SO</td></tr>
+     <tr><td>15</td><td>S. Thouba Meetei</td><td>CO</td></tr>
+     <tr><td>16</td><td>Md Yunush Khan</td><td>OA</td></tr>
+     <tr><td>17</td><td>Ningombam Umesh</td><td>OA</td></tr>
+     <tr><td>18</td><td>Josheph Choro</td><td>OA</td></tr>
+     <tr><td>19</td><td>M. Satish Kumar</td><td>OA</td></tr>
+     <tr><td>20</td><td>Leishangthem Donenkumar</td><td>OA</td></tr>
+     <tr><td>21</td><td>Sorokhaibam Krishnajit Singh</td><td>OA</td></tr>
+     <tr><td>22</td><td>Siwani Sinam</td><td>MTS</td></tr>
+     <tr><td>23</td><td>Mutum Romen Singh</td><td>MTS</td></tr>
+     <tr><td>24</td><td>Chingakham Robin Singh</td><td>MTS</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</div>
+ <div class="subcommittee">
+ <h3>Sub-sub-committee 6</h3>
+ <p><strong>Assigned task:</strong> Refreshment management.</p>
+
+ <button class="toggle-btn" onclick="toggleSubCommittee('subcommittee-6', this)">
+  Show Members ▼
+ </button>
+
+ <div id="subcommittee-6-content" style="display:none;">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Sl. No.</th>
+      <th>Name</th>
+      <th>Designation</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>1</td><td>Oinam Mangalsana Singh</td><td>Assistant Finance Officer</td></tr>
+     <tr><td>2</td><td>Shri Moirangthem Yaaipha</td><td>SO</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</div>
+ <div class="subcommittee">
+ <h3>Sub-sub-committee 7</h3>
+ <p><strong>Assigned task:</strong> Procurement of Certificate jackets.</p>
+
+ <button class="toggle-btn" onclick="toggleSubCommittee('subcommittee-7', this)">
+  Show Members ▼
+ </button>
+
+ <div id="subcommittee-7-content" style="display:none;">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Sl. No.</th>
+      <th>Name</th>
+      <th>Designation</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>1</td><td>Dr. RK. Chingkhei</td><td>Assistant Professor, DMU</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Dhanamanjuri University · Degree and Award Sub-committee
+</footer>
+<script>
+function toggleDegreeAward(button) {
+  const content = document.getElementById("degree-award-content");
+  const isHidden = content.style.display === "none";
+
+  content.style.display = isHidden ? "block" : "none";
+  button.textContent = isHidden
+    ? "Hide Committee Details ▲"
+    : "Show Committee Details ▼";
+}
+
+function toggleMasterCommittee(button) {
+  const content = document.getElementById("master-committee-content");
+  const isHidden = content.style.display === "none";
+
+  content.style.display = isHidden ? "block" : "none";
+  button.textContent = isHidden
+    ? "Hide Master Committee List ▲"
+    : "Show Master Committee List ▼";
+}
+
+function toggleSubCommittee(id, button) {
+  const content = document.getElementById(id + "-content");
+  const isHidden = content.style.display === "none";
+
+  content.style.display = isHidden ? "block" : "none";
+  button.textContent = isHidden ? "Hide Members ▲" : "Show Members ▼";
+}
+</script>
+</body>
+</html>
