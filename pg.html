@@ -500,7 +500,7 @@ function renderLists(
   searchText = "",
   selectedProgramme = "All Programmes",
   selectedYear = "All Years",
-  selectedSemester = "All Semesters"
+ 
 ) {
   const term = searchText.toLowerCase();
 
@@ -524,8 +524,7 @@ function renderLists(
         row["Programme"]?.trim() === selectedProgramme) &&
       (selectedYear === "All Years" ||
         row["Year of Passing"]?.trim() === selectedYear) &&
-      (selectedSemester === "All Semesters" ||
-        row["Semester"]?.trim() === selectedSemester) &&
+      
       (
         (row["Form No."] || "").toLowerCase().includes(term) ||
         (row["Name"] || "").toLowerCase().includes(term)
@@ -545,7 +544,7 @@ window.currentEligible = filteredEligible;
 window.currentIneligible = filteredIneligible;
   const programmeOptions = getOptions("Programme", "All Programmes");
   const yearOptions = getOptions("Year of Passing", "All Years");
-  const semesterOptions = getOptions("Semester", "All Semesters");
+ 
 
   document.getElementById("candidateSections").innerHTML = `
     <input type="text" id="candidateSearch"
@@ -556,7 +555,7 @@ window.currentIneligible = filteredIneligible;
     <div class="filters">
       <select id="programmeFilter">${programmeOptions}</select>
       <select id="yearFilter">${yearOptions}</select>
-      <select id="semesterFilter">${semesterOptions}</select>
+      
     </div>
 
     <h2>Eligible Candidates (${filteredEligible.length})</h2>
@@ -583,7 +582,7 @@ ${createTable(filteredIneligible, true)}
       document.getElementById("candidateSearch").value,
       document.getElementById("programmeFilter").value,
       document.getElementById("yearFilter").value,
-      document.getElementById("semesterFilter").value
+      
     );
   }
 
