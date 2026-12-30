@@ -511,10 +511,10 @@ function renderLists(
 
     return `
       <option value="${defaultLabel}">${defaultLabel}</option>
-      ${values.map(value =>
-        `<option value="${value}" ${value === selectedProgramme ||
-          value === selectedYear || value === selectedSemester ? "selected" : ""}>${value}</option>`
-      ).join("")}
+     ${values.map(value =>
+  `<option value="${value}" ${value === selectedProgramme ||
+    value === selectedYear ? "selected" : ""}>${value}</option>`
+).join("")}
     `;
   }
 
@@ -578,18 +578,17 @@ ${createTable(filteredIneligible, true)}
   `;
 
   function updateLists() {
-    renderLists(
-      document.getElementById("candidateSearch").value,
-      document.getElementById("programmeFilter").value,
-      document.getElementById("yearFilter").value,
-      
-    );
-  }
+  renderLists(
+    document.getElementById("candidateSearch").value,
+    document.getElementById("programmeFilter").value,
+    document.getElementById("yearFilter").value
+  );
+}
 
   document.getElementById("candidateSearch").addEventListener("input", updateLists);
   document.getElementById("programmeFilter").addEventListener("change", updateLists);
   document.getElementById("yearFilter").addEventListener("change", updateLists);
-  document.getElementById("semesterFilter").addEventListener("change", updateLists);
+  
 }
 
 renderLists();
