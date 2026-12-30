@@ -88,3 +88,4 @@ async function downloadProgrammeWordZip(rows, filename) {
 
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+window.downloadProgrammeWordZip = downloadProgrammeWordZip;
