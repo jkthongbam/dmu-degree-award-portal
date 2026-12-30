@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>M.Voc Candidate Lists | DMU</title>
+<title>Committees | DMU</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
@@ -209,7 +209,7 @@ tbody tr:hover {
 <header>
   <h1>DHANAMANJURI UNIVERSITY</h1>
   <p>SECOND CONVOCATION · 2026</p>
- <h2 style="color:white;">M.Voc Candidate Lists</h2>
+ <h2 style="color:white;">Degree and Award Sub-committee</h2>
 </header>
 
 <nav>
@@ -227,14 +227,298 @@ tbody tr:hover {
 <main class="container">
 
 <section class="list-section">
-  <h2>M.Voc Candidate Lists</h2>
+ <h2>Degree and Award Sub-committee</h2>
   <p>
-  Search, filter and download M.Voc candidate lists
+  Composition and responsibilities of the Degree and Award Sub-committee
   for the Second Convocation of Dhanamanjuri University.
 </p>
 </section>
 
-<div id="candidateSections"></div>
+
+<section id="degree-award-committee">
+ <h2>Degree and Award Sub-committee</h2>
+
+ <button class="toggle-btn" onclick="toggleDegreeAward(this)">
+  Show Committee Details ▼
+ </button>
+
+ <div id="degree-award-content" style="display:none;">
+
+ <p><strong>Task:</strong> Preparation and management of award distribution.</p>
+
+ <h3>Composition of the Sub-committee</h3>
+ <button class="toggle-btn" onclick="toggleMasterCommittee(this)">
+ Show Master Committee List ▼
+</button>
+
+<div id="master-committee-content" style="display:none;">
+ <div class="table-wrap">
+  <table>
+  <thead>
+   <tr>
+    <th>Sl. No.</th>
+    <th>Name</th>
+    <th>Designation</th>
+    <th>Role in the Committee</th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr><td>1</td><td>Dr. RK. Joteen Singh</td><td>Registrar</td><td>Chairman</td></tr>
+   <tr><td>2</td><td>Th. Jayantakumar Singh</td><td>Controller of Examinations</td><td>Convener</td></tr>
+   <tr><td>3</td><td>Dr. Victoria Kangjam</td><td>Deputy Controller of Examinations</td><td>Member</td></tr>
+   <tr><td>4</td><td>Konsam Lamyanbi Chanu</td><td>Assistant Registrar</td><td>Member</td></tr>
+   <tr><td>5</td><td>Dr. Salima Begum</td><td>Assistant Registrar</td><td>Member</td></tr>
+   <tr><td>6</td><td>Kangjam Devishri</td><td>Assistant Registrar</td><td>Member</td></tr>
+   <tr><td>7</td><td>Karuna Rajkumari</td><td>Assistant Controller of Examinations</td><td>Member</td></tr>
+   <tr><td>8</td><td>Oinam Mangalsana Singh</td><td>Assistant Finance Officer</td><td>Member</td></tr>
+   <tr><td>9</td><td>Dr. RK. Chingkhei</td><td>Assistant Professor, DMU</td><td>Member</td></tr>
+   <tr><td>10</td><td>Shri David Maibam</td><td>SO</td><td>Member</td></tr>
+   <tr><td>11</td><td>Rakesh Khuraijam</td><td>SO</td><td>Member</td></tr>
+   <tr><td>12</td><td>Sonia Thoudam</td><td>SO</td><td>Member</td></tr>
+   <tr><td>13</td><td>Shri M. Gourashyam Singh</td><td>SO</td><td>Member</td></tr>
+   <tr><td>14</td><td>Shri Moirangthem Yaaipha</td><td>SO</td><td>Member</td></tr>
+   <tr><td>15</td><td>Smt. Ch. Laxmibai</td><td>SO</td><td>Member</td></tr>
+   <tr><td>16</td><td>Mutum Robinson</td><td>SO</td><td>Member</td></tr>
+   <tr><td>17</td><td>Th. Prakash</td><td>CO</td><td>Member</td></tr>
+   <tr><td>18</td><td>Warepam Somendro Singh</td><td>CO</td><td>Member</td></tr>
+   <tr><td>19</td><td>Piayainu Thounaojam</td><td>CO</td><td>Member</td></tr>
+   <tr><td>20</td><td>Laishram Tarajit Singh</td><td>CO</td><td>Member</td></tr>
+   <tr><td>21</td><td>S. Thouba Meetei</td><td>CO</td><td>Member</td></tr>
+   <tr><td>22</td><td>Geetchandra Soraisam</td><td>OA</td><td>Member</td></tr>
+   <tr><td>23</td><td>Leishangthem Donenkumar</td><td>OA</td><td>Member</td></tr>
+   <tr><td>24</td><td>Sorokhaibam Krishnajit Singh</td><td>OA</td><td>Member</td></tr>
+   <tr><td>25</td><td>Md Yunush Khan</td><td>OA</td><td>Member</td></tr>
+   <tr><td>26</td><td>Ningombam Umesh</td><td>OA</td><td>Member</td></tr>
+   <tr><td>27</td><td>Josheph Choro</td><td>OA</td><td>Member</td></tr>
+   <tr><td>28</td><td>M. Satish Kumar</td><td>OA</td><td>Member</td></tr>
+   <tr><td>29</td><td>Thoithoi Ningthouja</td><td>OA (engaged)</td><td>Member</td></tr>
+   <tr><td>30</td><td>Thongam Rojit Singh</td><td>MTS</td><td>Member</td></tr>
+   <tr><td>31</td><td>Yumnam Ranjan Singh</td><td>MTS</td><td>Member</td></tr>
+   <tr><td>32</td><td>Soibam Sachin Singh</td><td>MTS</td><td>Member</td></tr>
+   <tr><td>33</td><td>B Sheikh Zarib Ahmed</td><td>MTS</td><td>Member</td></tr>
+   <tr><td>34</td><td>Sinam Hemarjit Singh</td><td>MTS</td><td>Member</td></tr>
+   <tr><td>35</td><td>Siwani Sinam</td><td>MTS</td><td>Member</td></tr>
+   <tr><td>36</td><td>Mutum Romen Singh</td><td>MTS</td><td>Member</td></tr>
+   <tr><td>37</td><td>Chingakham Robin Singh</td><td>MTS</td><td>Member</td></tr>
+  </tbody>
+ </table>
+ </div>
+</div>
+ <div class="subcommittee">
+ <h3>Sub-sub-committee 1</h3>
+ <p><strong>Assigned task:</strong> Downloading and printing of uploaded marksheets.</p>
+
+ <button class="toggle-btn" onclick="toggleSubCommittee('subcommittee-1', this)">
+  Show Members ▼
+ </button>
+
+ <div id="subcommittee-1-content" style="display:none;">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Sl. No.</th>
+      <th>Name</th>
+      <th>Designation</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>1</td><td>Konsam Lamyanbi Chanu</td><td>Assistant Registrar</td></tr>
+     <tr><td>2</td><td>Th. Prakash</td><td>CO</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</div>
+ <div class="subcommittee">
+ <h3>Sub-sub-committee 2</h3>
+ <p><strong>Assigned task:</strong> Verification and preparation of eligibility lists and toppers' lists.</p>
+
+ <button class="toggle-btn" onclick="toggleSubCommittee('subcommittee-2', this)">
+  Show Members ▼
+ </button>
+
+ <div id="subcommittee-2-content" style="display:none;">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Sl. No.</th>
+      <th>Name</th>
+      <th>Designation</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>1</td><td>Karuna Rajkumari</td><td>Assistant Controller of Examinations</td></tr>
+     <tr><td>2</td><td>Warepam Somendro Singh</td><td>CO</td></tr>
+     <tr><td>3</td><td>Geetchandra Soraisam</td><td>OA</td></tr>
+     <tr><td>4</td><td>Thoithoi Ningthouja</td><td>OA (engaged)</td></tr>
+     <tr><td>5</td><td>Thongam Rojit Singh</td><td>MTS</td></tr>
+     <tr><td>6</td><td>Yumnam Ranjan Singh</td><td>MTS</td></tr>
+     <tr><td>7</td><td>Soibam Sachin Singh</td><td>MTS</td></tr>
+     <tr><td>8</td><td>B Sheikh Zarib Ahmed</td><td>MTS</td></tr>
+     <tr><td>9</td><td>Sinam Hemarjit Singh</td><td>MTS</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</div>
+ <div class="subcommittee">
+ <h3>Sub-sub-committee 3</h3>
+ <p><strong>Assigned task:</strong> To provide a list of students in UG 7th Semester for 2025–26 and 2026–27.</p>
+
+ <button class="toggle-btn" onclick="toggleSubCommittee('subcommittee-3', this)">
+  Show Members ▼
+ </button>
+
+ <div id="subcommittee-3-content" style="display:none;">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Sl. No.</th>
+      <th>Name</th>
+      <th>Designation</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>1</td><td>Dr. Salima Begum</td><td>Assistant Registrar</td></tr>
+     <tr><td>2</td><td>Sonia Thoudam</td><td>SO</td></tr>
+     <tr><td>3</td><td>Leishangthem Donenkumar</td><td>OA</td></tr>
+     <tr><td>4</td><td>Sorokhaibam Krishnajit Singh</td><td>OA</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</div>
+ <div class="subcommittee">
+ <h3>Sub-sub-committee 4</h3>
+ <p><strong>Assigned task:</strong> Certificate printing.</p>
+
+ <button class="toggle-btn" onclick="toggleSubCommittee('subcommittee-4', this)">
+  Show Members ▼
+ </button>
+
+ <div id="subcommittee-4-content" style="display:none;">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Sl. No.</th>
+      <th>Name</th>
+      <th>Designation</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>1</td><td>Kangjam Devishri</td><td>Assistant Registrar</td></tr>
+     <tr><td>2</td><td>Piayainu Thounaojam</td><td>CO</td></tr>
+     <tr><td>3</td><td>Laishram Tarajit Singh</td><td>CO</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</div>
+ <div class="subcommittee">
+ <h3>Sub-sub-committee 5</h3>
+ <p><strong>Assigned task:</strong> Certificate sorting, grouping and inserting into jackets.</p>
+
+ <button class="toggle-btn" onclick="toggleSubCommittee('subcommittee-5', this)">
+  Show Members ▼
+ </button>
+
+ <div id="subcommittee-5-content" style="display:none;">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Sl. No.</th>
+      <th>Name</th>
+      <th>Designation</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>1</td><td>Dr. Victoria Kangjam</td><td>Deputy Controller of Examinations</td></tr>
+     <tr><td>2</td><td>Karuna Rajkumari</td><td>Assistant Controller of Examinations</td></tr>
+     <tr><td>3</td><td>Konsam Lamyanbi Chanu</td><td>Assistant Registrar</td></tr>
+     <tr><td>4</td><td>Dr. Salima Begum</td><td>Assistant Registrar</td></tr>
+     <tr><td>5</td><td>Kangjam Devishri</td><td>Assistant Registrar</td></tr>
+     <tr><td>6</td><td>Oinam Mangalsana Singh</td><td>Assistant Finance Officer</td></tr>
+     <tr><td>7</td><td>Dr. RK. Chingkhei</td><td>Assistant Professor, DMU</td></tr>
+     <tr><td>8</td><td>Shri M. Gourashyam Singh</td><td>SO</td></tr>
+     <tr><td>9</td><td>Shri Moirangthem Yaaipha</td><td>SO</td></tr>
+     <tr><td>10</td><td>Smt. Ch. Laxmibai</td><td>SO</td></tr>
+     <tr><td>11</td><td>Shri David Maibam</td><td>SO</td></tr>
+     <tr><td>12</td><td>Rakesh Khuraijam</td><td>SO</td></tr>
+     <tr><td>13</td><td>Sonia Thoudam</td><td>SO</td></tr>
+     <tr><td>14</td><td>Mutum Robinson</td><td>SO</td></tr>
+     <tr><td>15</td><td>S. Thouba Meetei</td><td>CO</td></tr>
+     <tr><td>16</td><td>Md Yunush Khan</td><td>OA</td></tr>
+     <tr><td>17</td><td>Ningombam Umesh</td><td>OA</td></tr>
+     <tr><td>18</td><td>Josheph Choro</td><td>OA</td></tr>
+     <tr><td>19</td><td>M. Satish Kumar</td><td>OA</td></tr>
+     <tr><td>20</td><td>Leishangthem Donenkumar</td><td>OA</td></tr>
+     <tr><td>21</td><td>Sorokhaibam Krishnajit Singh</td><td>OA</td></tr>
+     <tr><td>22</td><td>Siwani Sinam</td><td>MTS</td></tr>
+     <tr><td>23</td><td>Mutum Romen Singh</td><td>MTS</td></tr>
+     <tr><td>24</td><td>Chingakham Robin Singh</td><td>MTS</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</div>
+ <div class="subcommittee">
+ <h3>Sub-sub-committee 6</h3>
+ <p><strong>Assigned task:</strong> Refreshment management.</p>
+
+ <button class="toggle-btn" onclick="toggleSubCommittee('subcommittee-6', this)">
+  Show Members ▼
+ </button>
+
+ <div id="subcommittee-6-content" style="display:none;">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Sl. No.</th>
+      <th>Name</th>
+      <th>Designation</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>1</td><td>Oinam Mangalsana Singh</td><td>Assistant Finance Officer</td></tr>
+     <tr><td>2</td><td>Shri Moirangthem Yaaipha</td><td>SO</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</div>
+ <div class="subcommittee">
+ <h3>Sub-sub-committee 7</h3>
+ <p><strong>Assigned task:</strong> Procurement of Certificate jackets.</p>
+
+ <button class="toggle-btn" onclick="toggleSubCommittee('subcommittee-7', this)">
+  Show Members ▼
+ </button>
+
+ <div id="subcommittee-7-content" style="display:none;">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Sl. No.</th>
+      <th>Name</th>
+      <th>Designation</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>1</td><td>Dr. RK. Chingkhei</td><td>Assistant Professor, DMU</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</div>
+  </div>
+</section>
 
 </main>
 
@@ -242,363 +526,33 @@ tbody tr:hover {
   Dhanamanjuri University · Degree and Award Sub-committee
 </footer>
 <script>
-async function loadMVocCandidates() {
-  const response = await fetch("mvoc.csv");
-  const csvText = await response.text();
+function toggleDegreeAward(button) {
+  const content = document.getElementById("degree-award-content");
+  const isHidden = content.style.display === "none";
 
-  const result = Papa.parse(csvText, {
-    header: true,
-    skipEmptyLines: true
-  });
-
-  const candidates = result.data;
-
-  const eligible = candidates.filter(row =>
-    row["Eligibility Status"]?.trim().toLowerCase() === "eligible"
-  );
-
-  const ineligible = candidates.filter(row =>
-    row["Eligibility Status"]?.trim().toLowerCase() === "ineligible"
-  );
-
- function createTable(rows, showReason = false) {
-    if (rows.length === 0) return "<p>No candidates found.</p>";
-
-    let html = `
-      <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Sl. No.</th>
-            <th>Form No.</th>
-            <th>Name</th>
-            <th>Gender</th>
-            <th>Year of Passing</th>
-           
-           <th>Programmes</th>
-${showReason ? "<th>Reason for Ineligibility</th>" : ""}
-          </tr>
-        </thead>
-        <tbody>`;
-
-    rows.forEach((row, index) => {
-      html += `
-        <tr>
-          <td>${index + 1}</td>
-          <td>${row["Form No."] || ""}</td>
-          <td>${row["Name"] || ""}</td>
-          <td>${row["Gender"] || ""}</td>
-          <td>${row["Year of Passing"] || ""}</td>
-         
-         <td>${row["Programmes"] || ""}</td>
-${showReason ? `<td>${row["Reasons for Ineligibility"] || ""}</td>` : ""}
-        </tr>`;
-    });
-
-    html += "</tbody></table></div>";
-    return html;
-  }
-function downloadCSV(rows, showReason, filename) {
-  const headers = [
-    "Sl. No.",
-    "Form No.",
-    "Name",
-    "Gender",
-    "Year of Passing",
-   
-    "Programmes"
-  ];
-
-  if (showReason) {
-    headers.push("Reason for Ineligibility");
-  }
-
-  const data = rows.map((row, index) => {
-    const values = [
-      index + 1,
-      row["Form No."] || "",
-      row["Name"] || "",
-      row["Gender"] || "",
-      row["Year of Passing"] || "",
-     
-      row["Programmes"] || ""
-    ];
-
-    if (showReason) {
-      values.push(row["Reasons for Ineligibility"] || "");
-    }
-
-    return values;
-  });
-
-  const csv = Papa.unparse([headers, ...data]);
-  const blob = new Blob(["\uFEFF" + csv], {
-    type: "text/csv;charset=utf-8;"
-  });
-
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.click();
-
-  URL.revokeObjectURL(url);
-}
-  window.downloadCSV = downloadCSV;
-  
-async function downloadWord(rows, showReason, filename) {
-  const {
-    Document, Packer, Paragraph, TextRun,
-    Table, TableRow, TableCell, Footer,
-    AlignmentType, WidthType, BorderStyle, PageNumber
-  } = window.docx;
-
-  const headers = [
-    "Sl. No.", "Form No.", "Name", "Gender",
-    "Year of Passing", "Programmes"
-  ];
-
-  if (showReason) {
-    headers.push("Reason for Ineligibility");
-  }
-
-  const border = {
-    style: BorderStyle.SINGLE,
-    size: 1,
-    color: "808080"
-  };
-
-  const borders = {
-    top: border,
-    bottom: border,
-    left: border,
-    right: border,
-    insideHorizontal: border,
-    insideVertical: border
-  };
-
-  function makeCell(value, isHeader = false) {
-    return new TableCell({
-      children: [
-        new Paragraph({
-          alignment: AlignmentType.CENTER,
-          children: [
-            new TextRun({
-              text: String(value ?? ""),
-              bold: isHeader,
-              size: 18
-            })
-          ]
-        })
-      ],
-      verticalAlign: "center"
-    });
-  }
-
-  const tableRows = [
-    new TableRow({
-      tableHeader: true,
-      children: headers.map(header => makeCell(header, true))
-    })
-  ];
-
-  rows.forEach((row, index) => {
-    const values = [
-      index + 1,
-      row["Form No."],
-      row["Name"],
-      row["Gender"],
-      row["Year of Passing"],
-     
-      row["Programmes"]
-    ];
-
-    if (showReason) {
-      values.push(row["Reasons for Ineligibility"]);
-    }
-
-    tableRows.push(
-      new TableRow({
-        children: values.map(value => makeCell(value))
-      })
-    );
-  });
-
-  const doc = new Document({
-    sections: [{
-      properties: {
-  page: {
-    size: {
-      width: 16838,
-      height: 11906
-    },
-    margin: {
-      top: 720,
-      bottom: 900,
-      left: 720,
-      right: 720
-    }
-  }
-},
-     footers: {
-  default: new Footer({
-    children: [
-      new Paragraph({
-        alignment: AlignmentType.CENTER,
-        children: [
-          new TextRun("Page "),
-          new TextRun({ children: [PageNumber.CURRENT] }),
-          new TextRun(" of "),
-          new TextRun({ children: [PageNumber.TOTAL_PAGES] })
-        ]
-      })
-    ]
-  })
-},
-      children: [
-        new Paragraph({
-          alignment: AlignmentType.CENTER,
-          children: [
-            new TextRun({
-              text: "DHANAMANJURI UNIVERSITY",
-              bold: true,
-              size: 28
-            })
-          ]
-        }),
-        new Paragraph({
-          alignment: AlignmentType.CENTER,
-          children: [
-            new TextRun({
-              text: showReason
-                ? "INELIGIBLE CANDIDATES – M.Voc"
-                : "ELIGIBLE CANDIDATES – M.Voc",
-              bold: true,
-              size: 24
-            })
-          ],
-          spacing: { after: 300 }
-        }),
-        new Table({
-          width: { size: 100, type: WidthType.PERCENTAGE },
-          borders,
-          rows: tableRows
-        })
-      ]
-    }]
-  });
-
-  const blob = await Packer.toBlob(doc);
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.click();
-
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  content.style.display = isHidden ? "block" : "none";
+  button.textContent = isHidden
+    ? "Hide Committee Details ▲"
+    : "Show Committee Details ▼";
 }
 
-window.downloadWord = downloadWord;
+function toggleMasterCommittee(button) {
+  const content = document.getElementById("master-committee-content");
+  const isHidden = content.style.display === "none";
 
-function renderLists(
-  searchText = "",
-  selectedProgramme = "All Programmes",
-  selectedYear = "All Years",
- 
-) {
-  const term = searchText.toLowerCase();
-
-  function getOptions(field, defaultLabel) {
-    const values = [...new Set(
-      candidates.map(row => row[field]?.trim()).filter(Boolean)
-    )].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-
-    return `
-      <option value="${defaultLabel}">${defaultLabel}</option>
-     ${values.map(value =>
-  `<option value="${value}" ${value === selectedProgramme ||
-    value === selectedYear ? "selected" : ""}>${value}</option>`
-).join("")}
-    `;
-  }
-
-  function matchesFilters(row) {
-    return (
-      (selectedProgramme === "All Programmes" ||
-        row["Programmes"]?.trim() === selectedProgramme) &&
-      (selectedYear === "All Years" ||
-        row["Year of Passing"]?.trim() === selectedYear) &&
-      
-      (
-        (row["Form No."] || "").toLowerCase().includes(term) ||
-        (row["Name"] || "").toLowerCase().includes(term)
-      )
-    );
-  }
-
-  const filteredEligible = eligible.filter(matchesFilters).sort((a, b) =>
-  a["Name"].localeCompare(b["Name"])
-);
-
-const filteredIneligible = ineligible.filter(matchesFilters).sort((a, b) =>
-  a["Name"].localeCompare(b["Name"])
-);
-
-window.currentEligible = filteredEligible;
-window.currentIneligible = filteredIneligible;
-  const programmeOptions = getOptions("Programmes", "All Programmes");
-  const yearOptions = getOptions("Year of Passing", "All Years");
- 
-
-  document.getElementById("candidateSections").innerHTML = `
-    <input type="text" id="candidateSearch"
-      placeholder="Search by Form No. or Name"
-      style="width:100%; padding:10px; margin:15px 0;"
-      value="${searchText}">
-
-    <div class="filters">
-      <select id="programmeFilter">${programmeOptions}</select>
-      <select id="yearFilter">${yearOptions}</select>
-      
-    </div>
-
-    <h2>Eligible Candidates (${filteredEligible.length})</h2>
-<button onclick="downloadCSV(window.currentEligible, false, 'MVoc-Eligible.csv')">
-  Download Eligible CSV
-</button>
-<button onclick="window.downloadWord(window.currentEligible, false, 'MVoc-Eligible.docx')">
-  Download Eligible Word
-</button>
-${createTable(filteredEligible, false)}
-
-<h2>Ineligible Candidates (${filteredIneligible.length})</h2>
-<button onclick="downloadCSV(window.currentIneligible, true, 'MVoc-Ineligible.csv')">
-  Download Ineligible CSV
-</button>
-<button onclick="window.downloadWord(window.currentIneligible, true, 'MVoc-Ineligible.docx')">
-  Download Ineligible Word
-</button>
-${createTable(filteredIneligible, true)}
-  `;
-
-  function updateLists() {
-  renderLists(
-    document.getElementById("candidateSearch").value,
-    document.getElementById("programmeFilter").value,
-    document.getElementById("yearFilter").value
-  );
+  content.style.display = isHidden ? "block" : "none";
+  button.textContent = isHidden
+    ? "Hide Master Committee List ▲"
+    : "Show Master Committee List ▼";
 }
 
-  document.getElementById("candidateSearch").addEventListener("input", updateLists);
-  document.getElementById("programmeFilter").addEventListener("change", updateLists);
-  document.getElementById("yearFilter").addEventListener("change", updateLists);
-  
-}
+function toggleSubCommittee(id, button) {
+  const content = document.getElementById(id + "-content");
+  const isHidden = content.style.display === "none";
 
-renderLists();
+  content.style.display = isHidden ? "block" : "none";
+  button.textContent = isHidden ? "Hide Members ▲" : "Show Members ▼";
 }
-
-loadMVocCandidates();
 </script>
 </body>
 </html>
