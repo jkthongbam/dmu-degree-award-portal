@@ -68,7 +68,11 @@ async function downloadProgrammeWordZip(rows, filename) {
 
   for (const programme of Object.keys(groups).sort()) {
     const safeName = programme.replace(/[<>:"\/\\|?*\x00-\x1F]/g, "_");
-
+groups[programme].sort((a, b) =>
+  (a["Name"] || "").localeCompare(b["Name"] || "", undefined, {
+    sensitivity: "base"
+  })
+);
     const blob = await window.downloadWord(
       groups[programme],
       false,
