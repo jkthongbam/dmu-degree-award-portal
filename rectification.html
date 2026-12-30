@@ -299,7 +299,7 @@ candidates.sort((a, b) =>
     `).join("");
 
     container.innerHTML += `
-      <div class="subcommittee">
+     <div class="subcommittee" id="rectification-section-${i}">
         <h3>${item.title}</h3>
 
         <button class="toggle-btn"
@@ -468,7 +468,36 @@ function toggleList(id, button) {
   content.style.display = isHidden ? "block" : "none";
   button.textContent = isHidden ? "Hide List ▲" : "Show List ▼";
 }
+function searchRectificationLists(searchText) {
+  const term = searchText.trim().toLowerCase();
 
+  for (let i = 0; i < rectificationFiles.length; i++) {
+    const section = document.getElementById(`rectification-section-${i}`);
+    const list = document.getElementById(`rectification-${i}`);
+    const button = section.querySelector(".toggle-btn");
+    const rows = list.querySelectorAll("tbody tr");
+    let hasMatch = false;
+
+    rows.forEach(row => {
+      const formNo = row.cells[1].textContent.toLowerCase();
+      const name = row.cells[2].textContent.toLowerCase();
+      const matches = formNo.includes(term) || name.includes(term);
+
+      row.style.display = matches ? "" : "none";
+      if (matches) hasMatch = true;
+    });
+
+    section.style.display = hasMatch ? "" : "none";
+
+    if (term) {
+      list.style.display = hasMatch ? "block" : "none";
+      button.textContent = hasMatch ? "Hide List ▲" : "Show List ▼";
+    } else {
+      list.style.display = "none";
+      button.textContent = "Show List ▼";
+    }
+  }
+}
 loadRectificationLists();
 </script>
 </body>
