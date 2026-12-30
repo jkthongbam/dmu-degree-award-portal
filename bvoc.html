@@ -273,7 +273,7 @@ async function loadBVocCandidates() {
             <th>Name</th>
             <th>Gender</th>
             <th>Year of Passing</th>
-           
+           <th>Semester</th>
            <th>Programme</th>
 ${showReason ? "<th>Reason for Ineligibility</th>" : ""}
           </tr>
@@ -288,7 +288,7 @@ ${showReason ? "<th>Reason for Ineligibility</th>" : ""}
           <td>${row["Name"] || ""}</td>
           <td>${row["Gender"] || ""}</td>
           <td>${row["Year of Passing"] || ""}</td>
-         
+         <td>${row["Semester"] || ""}</td>
          <td>${row["Programme"] || ""}</td>
 ${showReason ? `<td>${row["Reasons for Ineligibility"] || ""}</td>` : ""}
         </tr>`;
@@ -304,7 +304,7 @@ function downloadCSV(rows, showReason, filename) {
     "Name",
     "Gender",
     "Year of Passing",
-   
+   "Semester",
     "Programme"
   ];
 
@@ -319,7 +319,7 @@ function downloadCSV(rows, showReason, filename) {
       row["Name"] || "",
       row["Gender"] || "",
       row["Year of Passing"] || "",
-     
+     row["Semester"] || "",
       row["Programme"] || ""
     ];
 
@@ -354,7 +354,7 @@ async function downloadWord(rows, showReason, filename) {
 
   const headers = [
     "Sl. No.", "Form No.", "Name", "Gender",
-    "Year of Passing", "Programme"
+    "Year of Passing", "Semester", "Programme"
   ];
 
   if (showReason) {
@@ -408,7 +408,7 @@ async function downloadWord(rows, showReason, filename) {
       row["Name"],
       row["Gender"],
       row["Year of Passing"],
-     
+     row["Semester"],
       row["Programme"]
     ];
 
@@ -470,8 +470,8 @@ async function downloadWord(rows, showReason, filename) {
           children: [
             new TextRun({
               text: showReason
-                ? "INELIGIBLE CANDIDATES – PG"
-                : "ELIGIBLE CANDIDATES – PG",
+               ? "INELIGIBLE CANDIDATES – B.Voc"
+: "ELIGIBLE CANDIDATES – B.Voc",
               bold: true,
               size: 24
             })
@@ -503,21 +503,20 @@ function renderLists(
   searchText = "",
   selectedProgramme = "All Programmes",
   selectedYear = "All Years",
- 
+  selectedSemester = "All Semesters"
 ) {
   const term = searchText.toLowerCase();
 
-  function getOptions(field, defaultLabel) {
+  function getOptions(field, defaultLabel, selectedValue) {
     const values = [...new Set(
       candidates.map(row => row[field]?.trim()).filter(Boolean)
     )].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
     return `
       <option value="${defaultLabel}">${defaultLabel}</option>
-     ${values.map(value =>
-  `<option value="${value}" ${value === selectedProgramme ||
-    value === selectedYear ? "selected" : ""}>${value}</option>`
-).join("")}
+      ${values.map(value =>
+        `<option value="${value}" ${value === selectedValue ? "selected" : ""}>${value}</option>`
+      ).join("")}
     `;
   }
 
@@ -527,7 +526,8 @@ function renderLists(
         row["Programme"]?.trim() === selectedProgramme) &&
       (selectedYear === "All Years" ||
         row["Year of Passing"]?.trim() === selectedYear) &&
-      
+      (selectedSemester === "All Semesters" ||
+        row["Semester"]?.trim() === selectedSemester) &&
       (
         (row["Form No."] || "").toLowerCase().includes(term) ||
         (row["Name"] || "").toLowerCase().includes(term)
@@ -536,18 +536,19 @@ function renderLists(
   }
 
   const filteredEligible = eligible.filter(matchesFilters).sort((a, b) =>
-  a["Name"].localeCompare(b["Name"])
-);
+    a["Name"].localeCompare(b["Name"])
+  );
 
-const filteredIneligible = ineligible.filter(matchesFilters).sort((a, b) =>
-  a["Name"].localeCompare(b["Name"])
-);
+  const filteredIneligible = ineligible.filter(matchesFilters).sort((a, b) =>
+    a["Name"].localeCompare(b["Name"])
+  );
 
-window.currentEligible = filteredEligible;
-window.currentIneligible = filteredIneligible;
-  const programmeOptions = getOptions("Programme", "All Programmes");
-  const yearOptions = getOptions("Year of Passing", "All Years");
- 
+  window.currentEligible = filteredEligible;
+  window.currentIneligible = filteredIneligible;
+
+  const programmeOptions = getOptions("Programme", "All Programmes", selectedProgramme);
+  const yearOptions = getOptions("Year of Passing", "All Years", selectedYear);
+  const semesterOptions = getOptions("Semester", "All Semesters", selectedSemester);
 
   document.getElementById("candidateSections").innerHTML = `
     <input type="text" id="candidateSearch"
@@ -558,42 +559,42 @@ window.currentIneligible = filteredIneligible;
     <div class="filters">
       <select id="programmeFilter">${programmeOptions}</select>
       <select id="yearFilter">${yearOptions}</select>
-      
+      <select id="semesterFilter">${semesterOptions}</select>
     </div>
 
     <h2>Eligible Candidates (${filteredEligible.length})</h2>
-<button onclick="downloadCSV(window.currentEligible, false, 'PG-Eligible.csv')">
-  Download Eligible CSV
-</button>
-<button onclick="window.downloadWord(window.currentEligible, false, 'PG-Eligible.docx')">
-  Download Eligible Word
-</button>
-${createTable(filteredEligible, false)}
+    <button onclick="downloadCSV(window.currentEligible, false, 'BVoc-Eligible.csv')">
+      Download Eligible CSV
+    </button>
+    <button onclick="window.downloadWord(window.currentEligible, false, 'BVoc-Eligible.docx')">
+      Download Eligible Word
+    </button>
+    ${createTable(filteredEligible, false)}
 
-<h2>Ineligible Candidates (${filteredIneligible.length})</h2>
-<button onclick="downloadCSV(window.currentIneligible, true, 'PG-Ineligible.csv')">
-  Download Ineligible CSV
-</button>
-<button onclick="window.downloadWord(window.currentIneligible, true, 'PG-Ineligible.docx')">
-  Download Ineligible Word
-</button>
-${createTable(filteredIneligible, true)}
+    <h2>Ineligible Candidates (${filteredIneligible.length})</h2>
+    <button onclick="downloadCSV(window.currentIneligible, true, 'BVoc-Ineligible.csv')">
+      Download Ineligible CSV
+    </button>
+    <button onclick="window.downloadWord(window.currentIneligible, true, 'BVoc-Ineligible.docx')">
+      Download Ineligible Word
+    </button>
+    ${createTable(filteredIneligible, true)}
   `;
 
   function updateLists() {
-  renderLists(
-    document.getElementById("candidateSearch").value,
-    document.getElementById("programmeFilter").value,
-    document.getElementById("yearFilter").value
-  );
-}
+    renderLists(
+      document.getElementById("candidateSearch").value,
+      document.getElementById("programmeFilter").value,
+      document.getElementById("yearFilter").value,
+      document.getElementById("semesterFilter").value
+    );
+  }
 
   document.getElementById("candidateSearch").addEventListener("input", updateLists);
   document.getElementById("programmeFilter").addEventListener("change", updateLists);
   document.getElementById("yearFilter").addEventListener("change", updateLists);
-  
+  document.getElementById("semesterFilter").addEventListener("change", updateLists);
 }
-
 renderLists();
 }
 
