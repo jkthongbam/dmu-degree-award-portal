@@ -248,14 +248,7 @@ async function loadPhDCandidates() {
   });
 
   const candidates = result.data;
-
-  const eligible = candidates.filter(row =>
-    row["Eligibility Status"]?.trim().toLowerCase() === "eligible"
-  );
-
-  const ineligible = candidates.filter(row =>
-    row["Eligibility Status"]?.trim().toLowerCase() === "ineligible"
-  );
+const eligible = candidates;
 
  function createTable(rows, showReason = false) {
     if (rows.length === 0) return "<p>No candidates found.</p>";
