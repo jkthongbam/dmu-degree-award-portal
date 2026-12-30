@@ -238,8 +238,8 @@ for the Second Convocation of Dhanamanjuri University.
   Dhanamanjuri University · Degree and Award Sub-committee
 </footer>
 <script>
-async function loadPhDCandidates() {
-  const response = await fetch("phd.csv");
+async function loadPGCandidates() {
+  const response = await fetch("pg.csv");
   const csvText = await response.text();
 
   const result = Papa.parse(csvText, {
@@ -249,7 +249,13 @@ async function loadPhDCandidates() {
 
   const candidates = result.data;
 
-  const eligible = candidates;
+  const eligible = candidates.filter(row =>
+    row["Eligibility Status"]?.trim().toLowerCase() === "eligible"
+  );
+
+  const ineligible = candidates.filter(row =>
+    row["Eligibility Status"]?.trim().toLowerCase() === "ineligible"
+  );
 
  function createTable(rows, showReason = false) {
     if (rows.length === 0) return "<p>No candidates found.</p>";
@@ -461,9 +467,8 @@ async function downloadWord(rows, showReason, filename) {
           children: [
             new TextRun({
               text: showReason
-                text: showReason
-  ? "INELIGIBLE CANDIDATES – Ph.D."
-  : "ELIGIBLE CANDIDATES – Ph.D.",
+                ? "INELIGIBLE CANDIDATES – PG"
+                : "ELIGIBLE CANDIDATES – PG",
               bold: true,
               size: 24
             })
@@ -531,7 +536,12 @@ function renderLists(
   a["Name"].localeCompare(b["Name"])
 );
 
+const filteredIneligible = ineligible.filter(matchesFilters).sort((a, b) =>
+  a["Name"].localeCompare(b["Name"])
+);
+
 window.currentEligible = filteredEligible;
+window.currentIneligible = filteredIneligible;
   const programmeOptions = getOptions("Programme", "All Programmes");
   const yearOptions = getOptions("Year of Passing", "All Years");
  
@@ -549,16 +559,22 @@ window.currentEligible = filteredEligible;
     </div>
 
     <h2>Eligible Candidates (${filteredEligible.length})</h2>
-
-<button onclick="downloadCSV(window.currentEligible, false, 'PhD-Eligible.csv')">
+<button onclick="downloadCSV(window.currentEligible, false, 'PG-Eligible.csv')">
   Download Eligible CSV
 </button>
-
-<button onclick="window.downloadWord(window.currentEligible, false, 'PhD-Eligible.docx')">
+<button onclick="window.downloadWord(window.currentEligible, false, 'PG-Eligible.docx')">
   Download Eligible Word
 </button>
-
 ${createTable(filteredEligible, false)}
+
+<h2>Ineligible Candidates (${filteredIneligible.length})</h2>
+<button onclick="downloadCSV(window.currentIneligible, true, 'PG-Ineligible.csv')">
+  Download Ineligible CSV
+</button>
+<button onclick="window.downloadWord(window.currentIneligible, true, 'PG-Ineligible.docx')">
+  Download Ineligible Word
+</button>
+${createTable(filteredIneligible, true)}
   `;
 
   function updateLists() {
@@ -578,7 +594,7 @@ ${createTable(filteredEligible, false)}
 renderLists();
 }
 
-loadPhDCandidates();
+loadPGCandidates();
 </script>
 </body>
 </html>
