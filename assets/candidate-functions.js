@@ -1,23 +1,53 @@
-function toggleEligibleList(id, button) {
-  const content = document.getElementById(id + "-eligible-content");
+function downloadProgrammeZip(rows, filename) {
+  const groups = {};
 
-  if (getComputedStyle(content).display === "none") {
-    content.style.display = "block";
-    button.textContent = "Hide Eligible List ▲";
-  } else {
-    content.style.display = "none";
-    button.textContent = "Show Eligible List ▼";
-  }
-}
+  rows.forEach(row => {
+    const programme = row["Programme"]?.trim() || "Other";
 
-function toggleIneligibleList(id, button) {
-  const content = document.getElementById(id + "-ineligible-content");
+    if (!groups[programme]) {
+      groups[programme] = [];
+    }
 
-  if (getComputedStyle(content).display === "none") {
-    content.style.display = "block";
-    button.textContent = "Hide Ineligible List ▲";
-  } else {
-    content.style.display = "none";
-    button.textContent = "Show Ineligible List ▼";
-  }
+    groups[programme].push(row);
+  });
+
+  const zip = new JSZip();
+
+  Object.keys(groups).sort().forEach(programme => {
+    const headers = [
+      "Sl. No.",
+      "Form No.",
+      "Name",
+      "Gender",
+      "Year of Passing",
+      "Semester",
+      "Programme"
+    ];
+
+    const data = groups[programme].map((row, index) => [
+      index + 1,
+      row["Form No."] || "",
+      row["Name"] || "",
+      row["Gender"] || "",
+      row["Year of Passing"] || "",
+      row["Semester"] || "",
+      row["Programme"] || ""
+    ]);
+
+    const csv = Papa.unparse([headers, ...data]);
+
+    const safeName = programme.replace(/[<>:"/\\|?*\x00-\x1F]/g, "_");
+
+    zip.file(`${safeName}.csv`, "\uFEFF" + csv);
+  });
+
+  zip.generateAsync({ type: "blob" }).then(blob => {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
 }
