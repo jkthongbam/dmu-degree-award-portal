@@ -398,6 +398,21 @@ function downloadRectificationCSV(index) {
             right: 720
           }
         }
+           },
+      footers: {
+        default: new docx.Footer({
+          children: [
+            new docx.Paragraph({
+              alignment: docx.AlignmentType.CENTER,
+              children: [
+                new docx.TextRun("Page "),
+                new docx.TextRun({
+                  children: [docx.PageNumber.CURRENT]
+                })
+              ]
+            })
+          ]
+        })
       },
       children: [
         new docx.Paragraph({
