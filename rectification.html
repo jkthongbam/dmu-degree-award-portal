@@ -405,10 +405,14 @@ function downloadRectificationCSV(index) {
             new docx.Paragraph({
               alignment: docx.AlignmentType.CENTER,
               children: [
-                new docx.TextRun("Page "),
-                new docx.TextRun({
-                  children: [docx.PageNumber.CURRENT]
-                })
+               new docx.TextRun("Page "),
+new docx.TextRun({
+  children: [docx.PageNumber.CURRENT]
+}),
+new docx.TextRun(" of "),
+new docx.TextRun({
+  children: [docx.PageNumber.TOTAL_PAGES]
+})
               ]
             })
           ]
