@@ -269,7 +269,13 @@ async function loadRectificationLists() {
     });
 
     const candidates = result.data;
-
+candidates.sort((a, b) =>
+  (a["Name"] || "").localeCompare(
+    b["Name"] || "",
+    undefined,
+    { sensitivity: "base" }
+  )
+);
     let tableRows = candidates.map(row => `
       <tr>
         <td>${row["Form No."] || ""}</td>
