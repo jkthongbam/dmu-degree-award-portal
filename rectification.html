@@ -237,6 +237,17 @@ tbody tr:hover {
 
 
 <section class="list-section">
+
+  <div class="filters">
+    <input
+      type="text"
+      id="rectificationSearch"
+      placeholder="Search by Form No. or Name..."
+      oninput="searchRectificationLists(this.value)"
+      style="width:100%; max-width:500px;"
+    >
+  </div>
+
   <div id="rectificationSections"></div>
 </section>
 
