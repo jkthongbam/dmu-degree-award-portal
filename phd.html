@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PG Candidate Lists | DMU</title>
+<title>DMU → Ph.D. Candidate Lists | DMU</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
@@ -209,7 +209,7 @@ tbody tr:hover {
 <header>
   <h1>DHANAMANJURI UNIVERSITY</h1>
   <p>SECOND CONVOCATION · 2026</p>
-  <h2 style="color:white;">Postgraduate Candidate Lists</h2>
+  <h2 style="color:white;">Ph.D. Candidate Lists</h2>
 </header>
 
 <nav>
@@ -223,9 +223,9 @@ tbody tr:hover {
 <main class="container">
 
 <section class="list-section">
-  <h2>PG Candidate Lists</h2>
+  <h2>Ph.D. Candidate Lists</h2>
   <p>
-    Search, filter and download postgraduate candidate lists
+    Search, filter and download Ph.D. candidate lists
 for the Second Convocation of Dhanamanjuri University.
   </p>
 </section>
@@ -238,8 +238,8 @@ for the Second Convocation of Dhanamanjuri University.
   Dhanamanjuri University · Degree and Award Sub-committee
 </footer>
 <script>
-async function loadPGCandidates() {
-  const response = await fetch("pg.csv");
+async function loadPhDCandidates() {
+  const response = await fetch("phd.csv");
   const csvText = await response.text();
 
   const result = Papa.parse(csvText, {
@@ -499,22 +499,20 @@ window.downloadWord = downloadWord;
 function renderLists(
   searchText = "",
   selectedProgramme = "All Programmes",
-  selectedYear = "All Years",
- 
+  selectedYear = "All Years"
 ) {
   const term = searchText.toLowerCase();
 
-  function getOptions(field, defaultLabel) {
+  function getOptions(field, defaultLabel, selectedValue) {
     const values = [...new Set(
       candidates.map(row => row[field]?.trim()).filter(Boolean)
     )].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
     return `
       <option value="${defaultLabel}">${defaultLabel}</option>
-     ${values.map(value =>
-  `<option value="${value}" ${value === selectedProgramme ||
-    value === selectedYear ? "selected" : ""}>${value}</option>`
-).join("")}
+      ${values.map(value =>
+        `<option value="${value}" ${value === selectedValue ? "selected" : ""}>${value}</option>`
+      ).join("")}
     `;
   }
 
@@ -524,7 +522,6 @@ function renderLists(
         row["Programme"]?.trim() === selectedProgramme) &&
       (selectedYear === "All Years" ||
         row["Year of Passing"]?.trim() === selectedYear) &&
-      
       (
         (row["Form No."] || "").toLowerCase().includes(term) ||
         (row["Name"] || "").toLowerCase().includes(term)
@@ -533,18 +530,13 @@ function renderLists(
   }
 
   const filteredEligible = eligible.filter(matchesFilters).sort((a, b) =>
-  a["Name"].localeCompare(b["Name"])
-);
+    a["Name"].localeCompare(b["Name"])
+  );
 
-const filteredIneligible = ineligible.filter(matchesFilters).sort((a, b) =>
-  a["Name"].localeCompare(b["Name"])
-);
+  window.currentEligible = filteredEligible;
 
-window.currentEligible = filteredEligible;
-window.currentIneligible = filteredIneligible;
-  const programmeOptions = getOptions("Programme", "All Programmes");
-  const yearOptions = getOptions("Year of Passing", "All Years");
- 
+  const programmeOptions = getOptions("Programme", "All Programmes", selectedProgramme);
+  const yearOptions = getOptions("Year of Passing", "All Years", selectedYear);
 
   document.getElementById("candidateSections").innerHTML = `
     <input type="text" id="candidateSearch"
@@ -555,46 +547,37 @@ window.currentIneligible = filteredIneligible;
     <div class="filters">
       <select id="programmeFilter">${programmeOptions}</select>
       <select id="yearFilter">${yearOptions}</select>
-      
     </div>
 
     <h2>Eligible Candidates (${filteredEligible.length})</h2>
-<button onclick="downloadCSV(window.currentEligible, false, 'PG-Eligible.csv')">
-  Download Eligible CSV
-</button>
-<button onclick="window.downloadWord(window.currentEligible, false, 'PG-Eligible.docx')">
-  Download Eligible Word
-</button>
-${createTable(filteredEligible, false)}
 
-<h2>Ineligible Candidates (${filteredIneligible.length})</h2>
-<button onclick="downloadCSV(window.currentIneligible, true, 'PG-Ineligible.csv')">
-  Download Ineligible CSV
-</button>
-<button onclick="window.downloadWord(window.currentIneligible, true, 'PG-Ineligible.docx')">
-  Download Ineligible Word
-</button>
-${createTable(filteredIneligible, true)}
+    <button onclick="downloadCSV(window.currentEligible, false, 'PhD-Eligible.csv')">
+      Download Eligible CSV
+    </button>
+
+    <button onclick="window.downloadWord(window.currentEligible, false, 'PhD-Eligible.docx')">
+      Download Eligible Word
+    </button>
+
+    ${createTable(filteredEligible, false)}
   `;
 
   function updateLists() {
-  renderLists(
-    document.getElementById("candidateSearch").value,
-    document.getElementById("programmeFilter").value,
-    document.getElementById("yearFilter").value
-  );
-}
+    renderLists(
+      document.getElementById("candidateSearch").value,
+      document.getElementById("programmeFilter").value,
+      document.getElementById("yearFilter").value
+    );
+  }
 
   document.getElementById("candidateSearch").addEventListener("input", updateLists);
   document.getElementById("programmeFilter").addEventListener("change", updateLists);
   document.getElementById("yearFilter").addEventListener("change", updateLists);
-  
 }
-
 renderLists();
 }
 
-loadPGCandidates();
+loadPhDCandidates();
 </script>
 </body>
 </html>
