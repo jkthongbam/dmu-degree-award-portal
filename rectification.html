@@ -277,8 +277,9 @@ candidates.sort((a, b) =>
   )
 );
     rectificationData[i] = candidates;
-    let tableRows = candidates.map(row => `
+    let tableRows = candidates.map((row, index) => `
       <tr>
+        <td>${index + 1}</td>
         <td>${row["Form No."] || ""}</td>
         <td>${row["Name"] || ""}</td>
         <td>${row["Programme"] || ""}</td>
@@ -302,7 +303,8 @@ candidates.sort((a, b) =>
             <table>
               <thead>
                 <tr>
-                  <th>Form No.</th>
+                  <th>Sl. No.</th>
+<th>Form No.</th>
                   <th>Name</th>
                   <th>Programme</th>
                   <th>Discrepancy to be Rectified</th>
@@ -319,7 +321,12 @@ candidates.sort((a, b) =>
 function downloadRectificationCSV(index) {
   const candidates = rectificationData[index];
 
-  const csv = Papa.unparse(candidates);
+ const csv = Papa.unparse(
+  candidates.map((row, index) => ({
+    "Sl. No.": index + 1,
+    ...row
+  }))
+);
   const blob = new Blob([csv], {
     type: "text/csv;charset=utf-8;"
   });
