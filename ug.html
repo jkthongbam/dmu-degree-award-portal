@@ -402,7 +402,11 @@ async function downloadWord(rows, showReason, filename) {
     })
   ];
 
-  rows.forEach((row, index) => {
+  rows.sort((a, b) =>
+  (a["Name"] || "").localeCompare(b["Name"] || "", undefined, {
+    sensitivity: "base"
+  })
+).forEach((row, index) => {
     const values = [
       index + 1,
       row["Form No."],
