@@ -256,7 +256,7 @@ async function loadUGCandidates() {
   const eligible = candidates.filter(row =>
     row["Eligibility Status"]?.trim().toLowerCase() === "eligible"
   );
-
+window.allEligible = eligible;
   const ineligible = candidates.filter(row =>
     row["Eligibility Status"]?.trim().toLowerCase() === "ineligible"
   );
@@ -570,7 +570,7 @@ window.currentIneligible = filteredIneligible;
 <button onclick="window.downloadWord(window.currentEligible, false, 'UG-Eligible.docx')">
   Download Eligible Word
 </button>
-<button onclick="downloadProgrammeZip(eligible, 'UG-Programme-wise-Lists.zip')">
+<button onclick="downloadProgrammeZip(window.allEligible, 'UG-Programme-wise-Lists.zip')">
   Download Programme-wise Lists (CSV ZIP)
 </button>
 ${createTable(filteredEligible, false)}
