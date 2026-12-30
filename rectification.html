@@ -298,6 +298,9 @@ candidates.sort((a, b) =>
 <button class="btn" onclick="downloadRectificationCSV(${i})">
   Download CSV
 </button>
+<button class="btn" onclick="downloadRectificationWord(${i})">
+  Download Word
+</button>
         <div id="rectification-${i}" style="display:none;">
           <div class="table-wrap">
             <table>
@@ -334,6 +337,96 @@ function downloadRectificationCSV(index) {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
   link.download = rectificationFiles[index].file;
+  link.click();
+
+  URL.revokeObjectURL(link.href);
+}
+  async function downloadRectificationWord(index) {
+  const candidates = rectificationData[index];
+
+  const headers = [
+    "Sl. No.",
+    "Form No.",
+    "Name",
+    "Programme",
+    "Discrepancy to be Rectified"
+  ];
+
+  const headerRow = new docx.TableRow({
+    tableHeader: true,
+    children: headers.map(text =>
+      new docx.TableCell({
+        children: [
+          new docx.Paragraph({
+            children: [new docx.TextRun({ text, bold: true })]
+          })
+        ]
+      })
+    )
+  });
+
+  const dataRows = candidates.map((row, i) =>
+    new docx.TableRow({
+      children: [
+        String(i + 1),
+        row["Form No."] || "",
+        row["Name"] || "",
+        row["Programme"] || "",
+        row["Discrepancy to be Rectified"] || ""
+      ].map(text =>
+        new docx.TableCell({
+          children: [
+            new docx.Paragraph(String(text))
+          ]
+        })
+      )
+    })
+  );
+
+  const doc = new docx.Document({
+    sections: [{
+      properties: {
+        page: {
+          size: {
+            width: 16838,
+            height: 11906
+          },
+          margin: {
+            top: 720,
+            bottom: 900,
+            left: 720,
+            right: 720
+          }
+        }
+      },
+      children: [
+        new docx.Paragraph({
+          children: [
+            new docx.TextRun({
+              text: rectificationFiles[index].title +
+                " – CANDIDATES REQUIRING RECTIFICATION",
+              bold: true,
+              size: 28
+            })
+          ],
+          alignment: docx.AlignmentType.CENTER
+        }),
+        new docx.Paragraph(""),
+        new docx.Table({
+          rows: [headerRow, ...dataRows],
+          width: {
+            size: 100,
+            type: docx.WidthType.PERCENTAGE
+          }
+        })
+      ]
+    }]
+  });
+
+  const blob = await docx.Packer.toBlob(doc);
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = rectificationFiles[index].file.replace(".csv", ".docx");
   link.click();
 
   URL.revokeObjectURL(link.href);
