@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PG Candidate Lists | DMU</title>
+<title>B.Voc Candidate Lists | DMU</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
@@ -209,7 +209,7 @@ tbody tr:hover {
 <header>
   <h1>DHANAMANJURI UNIVERSITY</h1>
   <p>SECOND CONVOCATION · 2026</p>
-  <h2 style="color:white;">Postgraduate Candidate Lists</h2>
+  <h2 style="color:white;">B.Voc Candidate Lists</h2>
 </header>
 
 <nav>
@@ -226,11 +226,11 @@ tbody tr:hover {
 <main class="container">
 
 <section class="list-section">
-  <h2>PG Candidate Lists</h2>
+  <h2>B.Voc Candidate Lists</h2>
   <p>
-    Search, filter and download postgraduate candidate lists
-for the Second Convocation of Dhanamanjuri University.
-  </p>
+  Search, filter and download B.Voc candidate lists
+  for the Second Convocation of Dhanamanjuri University.
+</p>
 </section>
 
 <div id="candidateSections"></div>
@@ -241,8 +241,8 @@ for the Second Convocation of Dhanamanjuri University.
   Dhanamanjuri University · Degree and Award Sub-committee
 </footer>
 <script>
-async function loadPGCandidates() {
-  const response = await fetch("pg.csv");
+async function loadBVocCandidates() {
+  const response = await fetch("bvoc.csv");
   const csvText = await response.text();
 
   const result = Papa.parse(csvText, {
@@ -597,7 +597,7 @@ ${createTable(filteredIneligible, true)}
 renderLists();
 }
 
-loadPGCandidates();
+loadBVocCandidates();
 </script>
 </body>
 </html>
