@@ -51,7 +51,7 @@ function downloadProgrammeZip(rows, filename, hasSemester = true, programmeField
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 }
-async function downloadProgrammeWordZip(rows, filename) {
+async function downloadProgrammeWordZip(rows, filename, programmeField = "Programme") {
   const groups = {};
 
   rows.forEach(row => {
