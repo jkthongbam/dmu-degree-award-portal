@@ -1,4 +1,4 @@
-function downloadProgrammeZip(rows, filename) {
+function downloadProgrammeZip(rows, filename, hasSemester = true) {
   const groups = {};
 
   rows.forEach(row => {
@@ -15,24 +15,24 @@ function downloadProgrammeZip(rows, filename) {
 
   Object.keys(groups).sort().forEach(programme => {
     const headers = [
-      "Sl. No.",
-      "Form No.",
-      "Name",
-      "Gender",
-      "Year of Passing",
-      "Semester",
-      "Programme"
-    ];
+  "Sl. No.",
+  "Form No.",
+  "Name",
+  "Gender",
+  "Year of Passing",
+  ...(hasSemester ? ["Semester"] : []),
+  "Programme"
+];
 
     const data = groups[programme].map((row, index) => [
-      index + 1,
-      row["Form No."] || "",
-      row["Name"] || "",
-      row["Gender"] || "",
-      row["Year of Passing"] || "",
-      row["Semester"] || "",
-      row["Programme"] || ""
-    ]);
+  index + 1,
+  row["Form No."] || "",
+  row["Name"] || "",
+  row["Gender"] || "",
+  row["Year of Passing"] || "",
+  ...(hasSemester ? [row["Semester"] || ""] : []),
+  row["Programme"] || ""
+]);
 
     const csv = Papa.unparse([headers, ...data]);
 
