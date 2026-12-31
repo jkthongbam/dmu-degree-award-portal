@@ -55,7 +55,7 @@ async function downloadProgrammeWordZip(rows, filename, programmeField = "Progra
   const groups = {};
 
   rows.forEach(row => {
-    
+  const programme = row[programmeField]?.trim() || "Other";  
 
     if (!groups[programme]) {
       groups[programme] = [];
