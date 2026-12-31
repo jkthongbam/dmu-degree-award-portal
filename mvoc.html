@@ -791,7 +791,9 @@ window.currentIneligible = filteredIneligible;
   const programmeOptions = getOptions("Programmes", "All Programmes");
   const yearOptions = getOptions("Year of Passing", "All Years");
  
-
+  const searchInput = document.getElementById("candidateSearch");
+  const searchHadFocus = document.activeElement === searchInput;
+  const cursorPosition = searchHadFocus ? searchInput.selectionStart : null;
   document.getElementById("candidateSections").innerHTML = `
     <input type="text" id="candidateSearch"
       placeholder="Search by Form No. or Name"
@@ -828,7 +830,11 @@ ${createTable(filteredEligible, false)}
 </button>
 ${createTable(filteredIneligible, true)}
   `;
-
+  if (searchHadFocus) {
+    const newSearchInput = document.getElementById("candidateSearch");
+    newSearchInput.focus();
+    newSearchInput.setSelectionRange(cursorPosition, cursorPosition);
+  }
   function updateLists() {
   renderLists(
     document.getElementById("candidateSearch").value,
