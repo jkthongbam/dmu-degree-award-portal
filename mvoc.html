@@ -489,6 +489,9 @@ async function downloadWord(rows, showReason, filename) {
   });
 
   const blob = await Packer.toBlob(doc);
+  if (filename === null) {
+  return blob;
+}
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -568,6 +571,12 @@ window.currentIneligible = filteredIneligible;
 </button>
 <button onclick="window.downloadWord(window.currentEligible, false, 'MVoc-Eligible.docx')">
   Download Eligible Word
+</button>
+<button onclick="downloadProgrammeZip(window.allEligible, 'MVoc-Programme-wise-Lists.zip', false, 'Programmes')">
+  Download Programme-wise Lists (CSV ZIP)
+</button>
+<button onclick="downloadProgrammeWordZip(window.allEligible, 'MVoc-Programme-wise-Word-Lists.zip')">
+  Download Programme-wise Lists (Word ZIP)
 </button>
 ${createTable(filteredEligible, false)}
 
