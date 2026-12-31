@@ -201,29 +201,269 @@ tbody tr:hover {
   font-size: 14px;
   min-width: 180px;
 }
+/* Common DMU university header */
+
+.topline {
+  height: 5px;
+  background: #c7a34b;
+}
+
+header {
+  background: #0b2744;
+  border-bottom: 4px solid #c7a34b;
+  padding: 0;
+  text-align: left;
+}
+
+.head {
+  max-width: 1120px;
+  margin: auto;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.logo {
+  width: 82px;
+  height: 82px;
+  flex: 0 0 82px;
+  border: 2px solid #c7a34b;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: white;
+  padding: 8px;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.univ {
+  color: white;
+  font-size: clamp(20px, 3vw, 29px);
+  font-weight: 800;
+  letter-spacing: .4px;
+  line-height: 1.2;
+}
+
+.univ-manipuri {
+  color: yellow;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.place {
+  color: #d6e0eb;
+  font-size: 13px;
+  letter-spacing: 1.2px;
+  margin-top: 5px;
+}
+
+.headright {
+  margin-left: auto;
+  text-align: right;
+  color: #d6e0eb;
+  font-size: 13px;
+}
+
+nav {
+  background: #0b2744;
+  color: white;
+  padding: 0;
+  text-align: left;
+}
+
+.navinner {
+  max-width: 1120px;
+  margin: auto;
+  padding: 0 24px;
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  min-height: 54px;
+  font-size: 14px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  margin: 0;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  color: white;
+}
+
+.hero {
+  background: linear-gradient(115deg, #0b2744, #12365b);
+  color: white;
+}
+
+.hero-inner {
+  max-width: 1120px;
+  margin: auto;
+  padding: 44px 24px 42px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.hero-image {
+  height: 230px;
+  border: 2px solid #c7a34b;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eyebrow {
+  color: #e8d7a9;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.hero h1 {
+  color: white;
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 4.5vw, 50px);
+  line-height: 1.15;
+  margin: 10px 0 12px;
+  text-align: center;
+}
+
+.hero-divider {
+  text-align: center;
+  color: #c7a34b;
+  font-size: 23px;
+}
+
+.hero-subtitle {
+  color: #d6e0eb;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: normal;
+  text-align: center;
+  margin: 8px 0 14px;
+}
+
+.hero p {
+  color: #e2eaf3;
+  margin: 14px auto 0;
+  font-size: 15px;
+  font-style: italic;
+  text-align: center;
+}
+
+@media(max-width:680px) {
+  .head {
+    padding: 17px 16px;
+  }
+
+  .logo {
+    width: 64px;
+    height: 64px;
+    flex-basis: 64px;
+  }
+
+  .headright {
+    display: none;
+  }
+
+  .navinner {
+    padding: 0 16px;
+    gap: 18px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    padding: 34px 18px;
+  }
+
+  .hero-image {
+    height: 190px;
+  }
+}  
 </style>
 </head>
 
 <body>
 
+<div class="topline"></div>
+
 <header>
-  <h1>DHANAMANJURI UNIVERSITY</h1>
-  <p>SECOND CONVOCATION · 2026</p>
-  <h2 style="color:white;">Ph.D. Candidate Lists</h2>
+  <div class="head">
+    <div class="logo">
+      <img src="assets/logo.png" alt="Dhanamanjuri University logo">
+    </div>
+
+    <div>
+      <div class="univ">DHANAMANJURI UNIVERSITY</div>
+      <div class="univ-manipuri">ꯙꯅꯃꯟꯖꯨꯔꯤ ꯌꯨꯅꯤꯋꯔ꯭ꯁꯤꯇꯤ</div>
+      <div class="place">IMPHAL · MANIPUR</div>
+    </div>
+
+    <div class="headright">
+      AUXILIARY ADMINISTRATIVE PORTAL<br>
+      SECOND CONVOCATION
+    </div>
+  </div>
 </header>
 
 <nav>
-  <a href="index.html">Home</a>
-  <a href="phd.html">Ph.D</a>
-  <a href="ug.html">UG</a>
-  <a href="pg.html">PG</a>
-  <a href="bvoc.html">B.Voc</a>
-  <a href="mvoc.html">M.Voc</a>
-  <a href="toppers.html">Toppers</a>
-  <a href="committees.html">Committees</a>
-  <a href="rectification.html">Rectification</a>
+  <div class="navinner">
+    <a href="index.html">Home</a>
+    <a href="phd.html" style="color:#c7a34b;font-weight:bold;">Ph.D</a>
+    <a href="ug.html">UG</a>
+    <a href="pg.html">PG</a>
+    <a href="bvoc.html">B.Voc</a>
+    <a href="mvoc.html">M.Voc</a>
+    <a href="toppers.html">Toppers</a>
+    <a href="committees.html">Committees</a>
+    <a href="rectification.html">Rectification</a>
+  </div>
 </nav>
+<section class="hero">
+  <div class="hero-inner">
 
+    <div class="hero-text">
+      <div class="eyebrow">ꯑꯅꯤꯁꯨꯕ ꯀꯟꯋꯣꯀꯦꯁꯟ</div>
+
+      <h1>Second Convocation</h1>
+
+      <div class="hero-divider">
+        <span>🎓</span>
+      </div>
+
+      <h2 class="hero-subtitle">Ph.D. Candidate Lists</h2>
+
+      <p>
+        Information on candidates considered for the award of Ph.D. degrees
+        at the Second Convocation of Dhanamanjuri University.
+      </p>
+    </div>
+
+    <div class="hero-image">
+      <img src="assets/dmu-campus.jpg"
+           alt="Dhanamanjuri University campus">
+    </div>
+
+  </div>
+</section>
 <main class="container">
 
 <section class="list-section">
