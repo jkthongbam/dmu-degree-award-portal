@@ -1,8 +1,8 @@
-function downloadProgrammeZip(rows, filename, hasSemester = true) {
+function downloadProgrammeZip(rows, filename, hasSemester = true, programmeField = "Programme") {
   const groups = {};
 
   rows.forEach(row => {
-    const programme = row["Programme"]?.trim() || "Other";
+    const programme = row[programmeField]?.trim() || "Other";
 
     if (!groups[programme]) {
       groups[programme] = [];
@@ -21,7 +21,7 @@ function downloadProgrammeZip(rows, filename, hasSemester = true) {
   "Gender",
   "Year of Passing",
   ...(hasSemester ? ["Semester"] : []),
-  "Programme"
+ programmeField
 ];
 
     const data = groups[programme].map((row, index) => [
@@ -31,7 +31,7 @@ function downloadProgrammeZip(rows, filename, hasSemester = true) {
   row["Gender"] || "",
   row["Year of Passing"] || "",
   ...(hasSemester ? [row["Semester"] || ""] : []),
-  row["Programme"] || ""
+  row[programmeField] || ""
 ]);
 
     const csv = Papa.unparse([headers, ...data]);
@@ -55,7 +55,7 @@ async function downloadProgrammeWordZip(rows, filename) {
   const groups = {};
 
   rows.forEach(row => {
-    const programme = row["Programme"]?.trim() || "Other";
+    
 
     if (!groups[programme]) {
       groups[programme] = [];
