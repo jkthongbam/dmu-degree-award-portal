@@ -256,7 +256,7 @@ async function loadMVocCandidates() {
   const eligible = candidates.filter(row =>
     row["Eligibility Status"]?.trim().toLowerCase() === "eligible"
   );
-
+window.allEligible = eligible;
   const ineligible = candidates.filter(row =>
     row["Eligibility Status"]?.trim().toLowerCase() === "ineligible"
   );
@@ -600,5 +600,6 @@ renderLists();
 
 loadMVocCandidates();
 </script>
+  <script src="assets/candidate-functions.js"></script>
 </body>
 </html>
