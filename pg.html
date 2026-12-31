@@ -256,7 +256,7 @@ async function loadPGCandidates() {
   const eligible = candidates.filter(row =>
     row["Eligibility Status"]?.trim().toLowerCase() === "eligible"
   );
-
+window.allEligible = eligible;
   const ineligible = candidates.filter(row =>
     row["Eligibility Status"]?.trim().toLowerCase() === "ineligible"
   );
@@ -489,6 +489,9 @@ async function downloadWord(rows, showReason, filename) {
   });
 
   const blob = await Packer.toBlob(doc);
+  if (filename === null) {
+  return blob;
+}
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -569,6 +572,12 @@ window.currentIneligible = filteredIneligible;
 <button onclick="window.downloadWord(window.currentEligible, false, 'PG-Eligible.docx')">
   Download Eligible Word
 </button>
+<button onclick="downloadProgrammeZip(window.allEligible, 'PG-Programme-wise-Lists.zip')">
+  Download Programme-wise Lists (CSV ZIP)
+</button>
+<button onclick="downloadProgrammeWordZip(window.allEligible, 'PG-Programme-wise-Word-Lists.zip')">
+  Download Programme-wise Lists (Word ZIP)
+</button>
 ${createTable(filteredEligible, false)}
 
 <h2>Ineligible Candidates (${filteredIneligible.length})</h2>
@@ -600,5 +609,6 @@ renderLists();
 
 loadPGCandidates();
 </script>
+  <script src="assets/candidate-functions.js"></script>
 </body>
 </html>
